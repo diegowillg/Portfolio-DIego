@@ -20,16 +20,18 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--fundo:#17070B;--fundo2:#260C12;--vermelho:#E3131B;--texto:#FFF3F1;--fraco:#D9B9B7;--linha:#5B2A30;--m:clamp(20px,4.5vw,72px)}
+:root{color-scheme:dark;--fundo:#17070B;--fundo2:#260C12;--vermelho:#E3131B;--texto:#FFF3F1;--fraco:#D9B9B7;--linha:#5B2A30;--m:max(clamp(20px,4.5vw,64px),calc(50% - 660px));--vao:clamp(28px,5vw,72px);--ar:clamp(52px,min(9vw,14svh),124px)}
+.duas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--vao)}
+@media(max-width:699px){.duas{grid-template-columns:minmax(0,1fr)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;position:relative;background:var(--fundo);color:var(--texto);font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{font-weight:850;font-stretch:118%;line-height:.96;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(38px,6.4vw,92px)}
+h2{font-size:clamp(34px,min(5vw,11svh),72px)}
 a{color:inherit;text-underline-offset:6px;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--texto);outline-offset:4px}
-section{padding:clamp(72px,10vw,150px) var(--m)}
+section{padding:var(--ar) var(--m)}
 .js [data-b]{visibility:hidden}
 .js [data-b].fazendo,.js [data-b].pronto{visibility:visible}
 .oculto{color:transparent!important}
@@ -39,19 +41,24 @@ section{padding:clamp(72px,10vw,150px) var(--m)}
 <body>
 
 <style>
-header{position:relative;min-height:min(100svh,900px);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
-.campo{position:absolute;inset:0 0 0 auto;width:48%;background:var(--vermelho);overflow:hidden}
-.campo img{position:absolute;left:50%;bottom:-12%;height:104%;width:auto;max-width:none;transform:translateX(-50%)}
-nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0 28px;padding:18px var(--m);font-weight:600}
-nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
-nav a:first-child{margin-right:auto;font-weight:800;font-stretch:112%}
-.abre{position:relative;z-index:2;align-self:end;padding:0 var(--m) clamp(84px,9vw,112px)}
-h1{font-size:clamp(50px,11.2vw,176px);line-height:.84;font-weight:900;font-stretch:125%;letter-spacing:-.045em}
+header{--h:clamp(480px,min(100svh,96vw),860px);--foto:min(calc(var(--h)*.88),46vw,680px);position:relative;height:var(--h);display:flex;flex-direction:column;overflow:hidden}
+.campo{position:absolute;inset:0 var(--m) 0 auto;width:var(--foto);background:var(--vermelho);overflow:hidden}
+.campo img{position:absolute;left:0;bottom:calc(var(--foto)*-.213);width:100%;height:auto}
+header nav{position:relative;z-index:2;display:flex;gap:clamp(16px,2.2vw,30px);padding:14px calc(var(--m) + 20px) 14px var(--m);font-weight:600}
+header nav a{padding:10px 0;text-decoration:none}header nav a:hover{text-decoration:underline}
+header nav a:first-child{margin-right:auto;font-weight:800;font-stretch:112%}
+.abre{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--m) 36px}
+h1{order:3;margin-top:clamp(20px,4svh,44px);font-size:min(10vw,calc(var(--h)*.2),158px);line-height:.84;font-weight:900;font-stretch:125%;letter-spacing:-.045em}
 h1 span{display:block;width:max-content}
-.abre{display:flex;flex-direction:column}.abre h1{margin-top:clamp(28px,4vw,56px)}@media(min-width:761px){.abre h1{order:3}}
-.abre p{max-width:29ch;font-size:clamp(19px,1.8vw,26px);line-height:1.32}
-.abre p+p{margin-top:12px;max-width:100%;width:max-content;font-size:17px;color:var(--fraco)}
-@media(max-width:760px){header{min-height:0}.campo{width:100%;bottom:auto;height:min(112vw,470px)}.campo img{height:112%;bottom:-26%}nav{gap:0 20px}nav a:first-child{flex-basis:100%}.abre{padding-top:calc(min(112vw,470px) - 200px);padding-bottom:64px}.abre h1{margin:0 0 24px}.abre p{max-width:34ch}}
+.abre p{max-width:min(27ch,calc(100% - var(--foto) - 24px));font-size:clamp(18px,min(1.8vw,3.4svh),25px);line-height:1.32}
+.abre p+p{max-width:calc(100% - var(--foto) - 24px);margin-top:10px;font-size:17px;color:var(--fraco)}
+@media(max-width:699px){
+header{--foto:100vw;height:auto;display:block}
+.campo{right:0;left:0;bottom:auto;width:auto;height:calc(var(--foto)*1.1 + 24px)}
+.campo img{width:var(--foto);left:50%;bottom:calc(var(--foto)*-.16);transform:translateX(-50%)}
+header nav{padding:8px 20px;justify-content:space-between;gap:10px;font-size:clamp(14px,4.3vw,17px);white-space:nowrap}header nav a:first-child{display:none}
+.abre{display:block;padding:calc(var(--foto)*.86 - 14px) 20px 52px}
+h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.abre p{font-size:19px}}
 </style>
 <header id="inicio">
   <div class="campo" data-b="0" data-diz="O vermelho fica."><img src="img/diego-recorte.webp" width="960" height="1280" alt="Retrato em preto e branco de Diego Gonçalves"></div>
@@ -64,18 +71,17 @@ h1 span{display:block;width:max-content}
 </header>
 
 <style>
-.faz{padding-bottom:clamp(40px,6vw,80px)}
-.faz li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 56px;align-items:end;padding:clamp(28px,4vw,56px) 0;border-top:3px solid var(--texto)}
-.faz h2{font-stretch:125%;font-size:clamp(42px,8vw,124px);line-height:.88}
-.faz p{font-size:clamp(18px,1.5vw,21px);max-width:46ch}
+.faz li{padding:clamp(26px,min(4vw,6svh),52px) 0;border-top:3px solid var(--texto);align-items:start;row-gap:16px}
+.faz li:last-child{padding-bottom:0}
+.faz h2{font-stretch:125%;font-size:clamp(38px,min(6.2vw,14svh),82px);line-height:.92}
+.faz p{font-size:clamp(17px,1.45vw,20px);max-width:50ch}
 .faz p+p{margin-top:12px;font-size:17px;font-weight:700}
-@media(max-width:760px){.faz li{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="faz" id="faco">
   <ul>
-    <li><h2 data-b="0">Front-end</h2><div><p data-b="2">Onde me sinto em casa. Construo e evoluo aplicações web pensando em desempenho, qualidade e em quem está do outro lado da tela.</p><p data-b="3">Angular, React, TypeScript, JavaScript, HTML e CSS</p></div></li>
-    <li><h2 data-b="2">Agentes de IA</h2><div><p data-b="4">Crio agentes humanizados: entendem o contexto, respondem com clareza e falam como uma pessoa falaria.</p><p data-b="1">OpenAI API, LLMs, engenharia de prompt e Google CX Agent Studio</p></div></li>
-    <li><h2 data-b="1">Back-end</h2><div><p data-b="3">As APIs, os dados e a automação que tiram trabalho manual do caminho.</p><p data-b="0">Node.js, Python, APIs REST e SQL</p></div></li>
+    <li class="duas"><h2 data-b="0">Front-end</h2><div><p data-b="2">Onde me sinto em casa. Construo e evoluo aplicações web pensando em desempenho, qualidade e em quem está do outro lado da tela.</p><p data-b="3">Angular, React, TypeScript, JavaScript, HTML e CSS</p></div></li>
+    <li class="duas"><h2 data-b="2">Agentes de IA</h2><div><p data-b="4">Crio agentes humanizados: entendem o contexto, respondem com clareza e falam como uma pessoa falaria.</p><p data-b="1">OpenAI API, LLMs, engenharia de prompt e Google CX Agent Studio</p></div></li>
+    <li class="duas"><h2 data-b="1">Back-end</h2><div><p data-b="3">As APIs, os dados e a automação que tiram trabalho manual do caminho.</p><p data-b="0">Node.js, Python, APIs REST e SQL</p></div></li>
   </ul>
 </section>
 
@@ -88,20 +94,19 @@ h1 span{display:block;width:max-content}
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
 <style>
-.conversa{background:var(--vermelho);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,110px);align-items:center}
-.conversa h2+p{margin:22px 0 30px;font-size:20px;max-width:38ch}
+.conversa{background:var(--vermelho);row-gap:36px}
+.conversa h2+p{margin:18px 0 26px;font-size:19px;max-width:38ch}
 .op{border:0;padding:0;margin:0 0 22px}.op legend{padding:0 0 10px;font-weight:700}
 .op div{display:flex;flex-wrap:wrap;gap:10px}
 .op button{font:600 17px/1.2 Archivo,Arial,sans-serif;color:#fff;background:transparent;border:2px solid #fff;border-radius:4px;min-height:46px;padding:10px 18px;cursor:pointer}
 .op button:hover{background:#B90C13}.op button[aria-pressed=true]{background:#fff;color:#17070B}
-.tela{background:var(--fundo);padding:clamp(22px,3vw,44px);min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;font-size:clamp(20px,1.9vw,27px);line-height:1.35}
+.tela{background:var(--fundo);padding:clamp(22px,3vw,44px);min-height:min(400px,70svh);display:flex;flex-direction:column;justify-content:flex-end;gap:18px;font-size:clamp(20px,1.9vw,27px);line-height:1.35}
 .tela p{max-width:88%}
 .cliente{align-self:flex-end;background:var(--linha);padding:14px 20px}
 .resposta{background:#fff;color:#17070B;padding:18px 22px;min-height:4em}
 .tela small{font-size:15px;color:var(--fraco)}
-@media(max-width:860px){.conversa{grid-template-columns:minmax(0,1fr)}.tela{min-height:380px}}
 </style>
-<section class="conversa" id="conversa">
+<section class="conversa duas" id="conversa">
   <div>
     <h2 data-b="2">Falar como gente dá trabalho</h2>
     <p data-b="4">Escolha uma mensagem, troque o tom e veja a diferença.</p>
@@ -116,36 +121,35 @@ h1 span{display:block;width:max-content}
 </section>
 
 <style>
-.rota h2{max-width:15ch}.rota h2+p{margin:22px 0 clamp(40px,5vw,72px);max-width:52ch;font-size:20px;color:var(--fraco)}
-.rota ol{display:grid;gap:30px}
-.barra{height:clamp(34px,4.4vw,62px);margin:0 0 12px var(--de);width:var(--ate);background:var(--cor,var(--linha))}
-.rota li>div:last-child{margin-left:min(var(--de),46%)}
-.rota h3{font-size:clamp(21px,2vw,30px);line-height:1.12}
-.rota li p{max-width:50ch}.rota .quando{color:var(--fraco);font-weight:600}
-.anos{display:grid;grid-template-columns:1fr 12fr 12fr 12fr;margin-bottom:22px;font-weight:700;font-size:clamp(17px,1.6vw,22px)}
-.anos span{border-left:2px solid var(--linha);padding:0 0 6px 10px}.anos span:first-child{border:0;padding:0}
-@media(max-width:760px){.rota li>div:last-child{margin-left:0}}
+.rota h2{max-width:none}.rota .topo{align-items:end;row-gap:18px;margin-bottom:clamp(32px,5svh,56px)}
+.rota .topo p{max-width:46ch;font-size:19px;color:var(--fraco)}
+.anos{padding-bottom:10px;font-weight:700}.anos div{grid-column:2;display:grid;grid-template-columns:1fr 12fr 12fr 12fr}
+.anos span+span{border-left:2px solid #8E4A50;padding-left:9px;line-height:1.1}
+.rota li{padding:22px 0;border-top:2px solid var(--linha);align-items:center;row-gap:14px}
+.rota h3{font-size:clamp(20px,1.7vw,25px);line-height:1.14}
+.rota li p{max-width:50ch}.rota .quando{color:var(--fraco);font-weight:600;margin-top:4px}
+.barra{height:clamp(30px,4vw,52px);margin-left:var(--de);width:var(--ate);background:var(--cor,#8E4A50)}
+@media(max-width:699px){.anos div{grid-column:1}}
 </style>
 <section class="rota" id="trajetoria">
-  <h2 data-b="4">Saí da logística e trouxe o método</h2>
-  <p data-b="2">Fui gerente por quase dois anos. De lá vieram a visão de negócio, a liderança de equipe e o foco em resultado.</p>
-  <div class="anos" aria-hidden="true" data-b="3"><span></span><span>2024</span><span>2025</span><span>2026</span></div>
+  <div class="topo duas"><h2 data-b="4">Saí da logística e trouxe o método</h2><p data-b="2">Fui gerente por quase dois anos. De lá vieram a visão de negócio, a liderança de equipe e o foco em resultado.</p></div>
+  <div class="anos duas" aria-hidden="true" data-b="3"><div><span></span><span>2024</span><span>2025</span><span>2026</span></div></div>
   <ol>
-    <li style="--de:0%;--ate:62.2%"><div class="barra" data-b="1"></div><div><h3 data-b="0">Gerente de logística, Expresso União</h3><p class="quando" data-b="3">Dezembro de 2023 a outubro de 2025</p><p data-b="2">Operação da unidade, equipes, indicadores e atendimento a clientes.</p></div></li>
-    <li style="--de:16.2%;--ate:83.8%;--cor:#8E4A50"><div class="barra" data-b="0"></div><div><h3 data-b="4">Análise e Desenvolvimento de Sistemas, Uniube</h3><p class="quando" data-b="3">Junho de 2024 a dezembro de 2026</p></div></li>
-    <li style="--de:59.5%;--ate:5.4%;--cor:#FFF3F1"><div class="barra" data-b="2"></div><div><h3 data-b="1">Transição de carreira</h3><p class="quando" data-b="3">Outubro e novembro de 2025</p><p data-b="4">Dois meses só de estudo e prática.</p></div></li>
-    <li style="--de:64.9%;--ate:35.1%;--cor:#E3131B"><div class="barra" data-b="0" data-diz="Essa barra ainda está crescendo."></div><div><h3 data-b="2">Rising Software Engineer, NTT DATA</h3><p class="quando" data-b="3">Dezembro de 2025 até hoje, remoto</p><p data-b="1">Aplicações full stack, automação e inteligência artificial em equipes ágeis.</p></div></li>
+    <li class="duas" style="--de:0%;--ate:62.2%"><div><h3 data-b="0">Gerente de logística, Expresso União</h3><p class="quando" data-b="3">Dezembro de 2023 a outubro de 2025</p><p data-b="2">Operação da unidade, equipes, indicadores e atendimento a clientes.</p></div><div class="barra" data-b="1"></div></li>
+    <li class="duas" style="--de:16.2%;--ate:83.8%"><div><h3 data-b="4">Análise e Desenvolvimento de Sistemas, Uniube</h3><p class="quando" data-b="3">Junho de 2024 a dezembro de 2026</p></div><div class="barra" data-b="0"></div></li>
+    <li class="duas" style="--de:59.5%;--ate:5.4%;--cor:#FFF3F1"><div><h3 data-b="1">Transição de carreira</h3><p class="quando" data-b="3">Outubro e novembro de 2025</p><p data-b="4">Dois meses só de estudo e prática.</p></div><div class="barra" data-b="2"></div></li>
+    <li class="duas" style="--de:64.9%;--ate:35.1%;--cor:#E3131B"><div><h3 data-b="2">Rising Software Engineer, NTT DATA</h3><p class="quando" data-b="3">Dezembro de 2025 até hoje, remoto</p><p data-b="1">Aplicações full stack, automação e inteligência artificial em equipes ágeis.</p></div><div class="barra" data-b="0" data-diz="Essa barra ainda está crescendo."></div></li>
   </ol>
 </section>
 
 <style>
 .cert{background:var(--fundo2)}
-.cert ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,110px);margin:clamp(36px,5vw,64px) 0 30px}
-.cert li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:18px 0;border-top:2px solid var(--linha);align-content:start}
+.cert ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--vao);margin:clamp(28px,5svh,52px) 0 26px}
+.cert li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:16px 0;border-top:2px solid var(--linha);align-content:start}
 .cert h3{font-size:clamp(19px,1.6vw,24px);line-height:1.16;font-weight:750;font-stretch:108%;letter-spacing:-.01em}
 .cert span{color:var(--fraco)}.cert li span:last-child{grid-column:1/-1}
 .cert>p{max-width:62ch}
-@media(max-width:760px){.cert ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:699px){.cert ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="cert" id="certificacoes">
   <h2 data-b="3" data-diz="Datas conferidas.">Certificações</h2>
@@ -154,15 +158,40 @@ h1 span{display:block;width:max-content}
 </section>
 
 <style>
-footer{background:var(--vermelho);padding:clamp(72px,10vw,150px) var(--m) clamp(56px,7vw,96px)}
-footer h2{font-size:clamp(58px,14vw,220px);font-stretch:125%;font-weight:900;line-height:.84;letter-spacing:-.05em}
-footer .mail{display:inline-block;margin:34px 0 30px;font-size:clamp(21px,3.2vw,44px);font-weight:800;font-stretch:108%;overflow-wrap:anywhere}
-footer ul{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}footer li>*{display:inline-block;padding:10px 0}
+.contato{background:var(--vermelho);row-gap:28px;align-items:end}
+.contato h2{font-size:clamp(36px,min(6.2vw,14svh),88px);font-stretch:125%;line-height:.92;max-width:9ch}
+.contato p{font-size:clamp(18px,1.5vw,21px);max-width:44ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.acoes>*{font:700 17px/1.2 Archivo,Arial,sans-serif;display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;border:2px solid #fff;border-radius:4px;color:#fff;background:transparent;text-decoration:none;cursor:pointer}
+.acoes>:first-child{background:#fff;color:#17070B}
+.acoes>:first-child:hover{background:#FFD9D6;border-color:#FFD9D6}.acoes>:last-child:hover{background:#B90C13}
+footer{padding:clamp(44px,8svh,80px) var(--m) 28px;background:var(--fundo)}
+footer .duas{row-gap:40px}
+.marca strong{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.05}
+.marca p{margin-top:12px;color:var(--fraco);max-width:34ch}
+.mapa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px var(--vao)}
+.mapa h3{font-size:17px;font-weight:700;font-stretch:100%;letter-spacing:0;line-height:1.3;color:var(--fraco);margin-bottom:6px}
+.mapa a,.fecho a{display:inline-block;padding:8px 0;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.mapa a:hover,.fecho a:hover{text-decoration:underline}
+.fecho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px;margin-top:clamp(36px,6svh,60px);padding-top:16px;border-top:2px solid var(--linha);color:var(--fraco)}
+.fecho a{color:var(--texto)}
 </style>
-<footer id="contato">
-  <h2 data-b="0">Me chama.</h2>
-  <a class="mail" data-b="2" href="mailto:diegowilliam096@gmail.com">diegowilliam096@gmail.com</a>
-  <ul data-b="4"><li><a href="https://www.linkedin.com/in/diegowilliam096/">LinkedIn</a></li><li><a href="https://github.com/diegowillg">GitHub</a></li><li><span>Uberaba, MG</span></li></ul>
+<section class="contato duas" id="contato">
+  <h2 data-b="0">Vamos conversar</h2>
+  <div>
+    <p data-b="2">Se o seu time precisa de uma interface bem feita, de um agente de IA que fale como gente ou dos dois, me escreva.</p>
+    <div class="acoes" data-b="4"><a href="mailto:diegowilliam096@gmail.com">Escrever um e-mail</a><button type="button" id="copiar">Copiar endereço</button></div>
+  </div>
+</section>
+<footer>
+  <div class="duas">
+    <div class="marca" data-b="1"><strong>Diego Gonçalves</strong><p>Desenvolvedor Full Stack na NTT DATA. Uberaba, Minas Gerais.</p></div>
+    <div class="mapa" data-b="3">
+      <nav aria-label="Rodapé"><h3>Nesta página</h3><ul><li><a href="#faco">O que faço</a></li><li><a href="#conversa">Agentes de IA</a></li><li><a href="#trajetoria">Trajetória</a></li><li><a href="#certificacoes">Certificações</a></li></ul></nav>
+      <div><h3>Contato</h3><ul><li><a href="mailto:diegowilliam096@gmail.com">diegowilliam096<wbr>@gmail.com</a></li><li><a href="https://www.linkedin.com/in/diegowilliam096/">LinkedIn</a></li><li><a href="https://github.com/diegowillg">GitHub</a></li></ul></div>
+    </div>
+  </div>
+  <div class="fecho"><span>© 2026 Diego Gonçalves</span><a href="#inicio">Voltar ao topo</a></div>
 </footer>
 
 <style>
@@ -173,7 +202,7 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}footer li>*{d
 .ag i{position:absolute;left:14px;top:52px;width:max-content;max-width:190px;background:#fff;color:#17070B;font:500 15px/1.3 Archivo,Arial,sans-serif;padding:8px 11px;border-radius:0 9px 9px 9px;opacity:0;transition:opacity .2s}
 .ag.fala i{opacity:1}.ag.vira b,.ag.vira i{left:auto;right:0}
 .moldura{position:absolute;left:0;top:0;border:2px dashed var(--c);opacity:0}
-@media(max-width:760px){.ag.livre{opacity:0}}
+.ag.livre{opacity:0}
 </style>
 <div id="camada" aria-hidden="true"></div>
 
@@ -204,7 +233,7 @@ let msg=0,tom=1;
 
 /* ---------- Agentes ---------- */
 const calmo=matchMedia("(prefers-reduced-motion:reduce)");
-const EQUIPE=[["Front-end","#FFC93C"],["Back-end","#7CC9FF"],["Prompt","#8BE3A8"],["Dados","#FFA3C7"],["Revisão","#CDB4FF"],["Design","#FF9A5C"],["Testes","#5FE0D6"],["Deploy","#F4F1EA"]].slice(0,innerWidth<760?5:8);
+const EQUIPE=[["Front-end","#FFC93C"],["Back-end","#7CC9FF"],["Prompt","#8BE3A8"],["Dados","#FFA3C7"],["Revisão","#CDB4FF"],["Design","#FF9A5C"],["Testes","#5FE0D6"],["Deploy","#F4F1EA"]].slice(0,innerWidth<700?5:8);
 const camada=$("camada"),ligado=!calmo.matches;
 let ger=0,ativo=ligado,ultimo=0;
 const espera=ms=>anima(ms,()=>{});
@@ -212,11 +241,11 @@ const quadros=new Set();
 
 const ags=EQUIPE.map(([nome,cor],i)=>{
   const e=document.createElement("div"),m=document.createElement("div");
-  e.className="ag livre";m.className="moldura";
+  e.className="ag livre longe";m.className="moldura";
   e.style.setProperty("--c",cor);m.style.setProperty("--c",cor);
   e.innerHTML=`<svg viewBox="0 0 20 24"><path d="M2 2 18 12 10.5 13.8 7 21Z" fill="${cor}" stroke="#17070B" stroke-width="2" stroke-linejoin="round"/></svg><b>${nome}</b><i></i>`;
   if(ligado)camada.append(m,e);
-  return{nome,e,m,x:innerWidth*(.1+.1*i),y:scrollY+innerHeight*.5,tx:0,ty:0,fila:[],ocupado:false,vagar:0};
+  return{nome,e,m,x:innerWidth*(.1+.1*i),y:scrollY+innerHeight*.5,tx:0,ty:0,fila:[],ocupado:false};
 });
 ags.forEach(a=>{a.tx=a.x;a.ty=a.y});
 
@@ -230,25 +259,12 @@ function anima(ms,passo,g=ger){
 }
 function mover(a,x,y,k=.17){a.tx=x;a.ty=y;a.k=k}
 
-/* Procura um ponto livre na tela para o agente descansar sem cobrir texto */
-function vazio(){
-  for(let n=0;n<14;n++){
-    const x=innerWidth*(.02+Math.random()*.96)-0,y=innerHeight*(.12+Math.random()*.7);
-    if(x>innerWidth-130)continue;
-    const f=document.querySelector('.campo img').getBoundingClientRect();
-    if(y<f.top+f.height*.68&&y>f.top+f.height*.04&&x>f.left+f.width*.1&&x<f.right-f.width*.2)continue;
-    if([[0,0],[24,34],[70,34],[108,44],[60,20]].every(([a,b])=>{const e=document.elementFromPoint(x+a,y+b);return e&&/^(SECTION|HEADER|FOOTER|BODY|HTML|LI|OL|UL)$|^DIV$/.test(e.tagName)&&!e.closest(".tela,.op,.faixa,.barra,nav")&&!(e.tagName==="IMG")&&!e.matches("[data-b]:not(.campo)")}))return[x,y];
-  }
-}
 function pintar(agora){
   const dt=Math.min(50,agora-ultimo);ultimo=agora;
   if(ativo){
     [...quadros].forEach(q=>q(dt));
     ags.forEach((a,i)=>{
-      if(!a.ocupado&&(agora>a.vagar||a.ty<scrollY||a.ty>scrollY+innerHeight)){
-        a.vagar=agora+2200+Math.random()*2600;
-        const v=vazio();if(v)mover(a,v[0],v[1]+scrollY,.045);
-      }
+      if(!a.ocupado&&a.e.classList.contains("livre")&&!a.rodando)return;
       const f=1-Math.pow(1-(a.k||.1),dt/16.7);
       a.x+=(a.tx-a.x)*f;a.y+=(a.ty-a.y)*f;a.x=Math.min(a.x,document.documentElement.clientWidth-24);
       a.e.style.transform=`translate(${a.x}px,${a.y}px)`;
@@ -277,6 +293,7 @@ async function construir(a,el){
   let c=caixa(el);
   if(c.b<-40){fim(el);return}
   a.ocupado=true;a.e.classList.remove("livre");
+  if(a.e.classList.contains("longe")){a.x=c.x+Math.min(140,c.w*.5);a.y=c.y+Math.min(110,c.h+40);a.e.classList.remove("longe")}
   mover(a,c.x-4,c.y-4,.2);
   await espera(300);if(g!==ger)return;
   /* desenha a caixa puxando o canto */
@@ -296,7 +313,7 @@ async function construir(a,el){
   if(g!==ger)return;
   fim(el);a.m.style.opacity=0;
   if(el.dataset.diz)await falar(a,el.dataset.diz);
-  a.ocupado=false;a.vagar=0;a.e.classList.add("livre");
+  a.ocupado=false;
 }
 async function falar(a,t){
   const g=ger;a.e.querySelector("i").textContent=t;a.e.classList.add("fala");
@@ -306,7 +323,7 @@ async function trabalhar(a){
   if(a.rodando)return;a.rodando=true;const g=ger;
   while(a.fila.length&&g===ger)await construir(a,a.fila.shift());
   if(g!==ger)return;
-  a.rodando=false;
+  a.rodando=false;a.e.classList.add("livre","longe");
 }
 
 const pecas=[...document.querySelectorAll("[data-b]")];
@@ -343,15 +360,21 @@ async function responder(){
   $("cliente").textContent=MSGS[msg][0];r.textContent=t;
   const a=ags[2];
   if(!ativo||a.ocupado)return;
-  a.ocupado=true;a.e.classList.remove("livre");r._t=t;
+  a.ocupado=true;{const q=caixa(r);a.x=q.x;a.y=q.y}a.e.classList.remove("livre");r._t=t;
   await anima(Math.min(1300,t.length*13),p=>{
     if(v!==vez)return;
     const u=[...digitar(r,p).getClientRects()].pop();
     if(u)mover(a,u.right+2,u.bottom-4+scrollY,.4);
   });
   if(v===vez)r.textContent=t;
-  r._t=null;a.ocupado=false;a.vagar=0;a.e.classList.add("livre");
+  r._t=null;a.ocupado=false;if(!a.rodando)a.e.classList.add("livre","longe");
 }
+$("copiar").addEventListener("click",async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText("diegowilliam096@gmail.com");b.textContent="Endereço copiado"}
+  catch{b.textContent="diegowilliam096@gmail.com"}
+  setTimeout(()=>{b.textContent="Copiar endereço"},4000);
+});
 botoes();
 $("conversa").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
