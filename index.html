@@ -1,395 +1,385 @@
-<!doctype html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>README.md · Diego Gonçalves</title>
-    <meta
-      name="description"
-      content="Diego Gonçalves, Desenvolvedor Full Stack na NTT DATA: aplicações web com React, Angular, Node.js e TypeScript, e automações com IA aplicada."
-    />
-    <meta name="theme-color" content="#181818" />
-    <meta property="og:title" content="Diego Gonçalves | Desenvolvedor Full Stack" />
-    <meta
-      property="og:description"
-      content="Desenvolvedor Full Stack na NTT DATA: aplicações web com React, Angular, Node.js e TypeScript, e automações com IA aplicada."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://portfolio-diego-six.vercel.app/" />
-    <meta property="og:image" content="https://portfolio-diego-six.vercel.app/img/perfil.jpg" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta name="twitter:card" content="summary" />
-    <link rel="canonical" href="https://portfolio-diego-six.vercel.app/" />
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Gonçalves | Desenvolvedor Full Stack</title>
+<meta name="description" content="Diego Gonçalves, desenvolvedor full stack na NTT DATA. Interfaces web e agentes de IA que conversam como gente.">
+<meta name="theme-color" content="#17070B">
+<meta property="og:title" content="Diego Gonçalves | Desenvolvedor Full Stack">
+<meta property="og:description" content="Interfaces web e agentes de IA que conversam como gente.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portfolio-diego-six.vercel.app/">
+<meta property="og:image" content="https://portfolio-diego-six.vercel.app/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://portfolio-diego-six.vercel.app/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--fundo:#17070B;--fundo2:#260C12;--vermelho:#E3131B;--texto:#FFF3F1;--fraco:#D9B9B7;--linha:#5B2A30;--m:clamp(20px,4.5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;position:relative;background:var(--fundo);color:var(--texto);font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:850;font-stretch:118%;line-height:.96;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(38px,6.4vw,92px)}
+a{color:inherit;text-underline-offset:6px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--texto);outline-offset:4px}
+section{padding:clamp(72px,10vw,150px) var(--m)}
+.js [data-b]{visibility:hidden}
+.js [data-b].fazendo,.js [data-b].pronto{visibility:visible}
+.oculto{color:transparent!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
 
-    <link rel="icon" href="./img/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./img/favicon.svg" />
+<style>
+header{position:relative;min-height:min(100svh,900px);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+.campo{position:absolute;inset:0 0 0 auto;width:48%;background:var(--vermelho);overflow:hidden}
+.campo img{position:absolute;left:50%;bottom:-12%;height:104%;width:auto;max-width:none;transform:translateX(-50%)}
+nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:0 28px;padding:18px var(--m);font-weight:600}
+nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+nav a:first-child{margin-right:auto;font-weight:800;font-stretch:112%}
+.abre{position:relative;z-index:2;align-self:end;padding:0 var(--m) clamp(84px,9vw,112px)}
+h1{font-size:clamp(50px,11.2vw,176px);line-height:.84;font-weight:900;font-stretch:125%;letter-spacing:-.045em}
+h1 span{display:block;width:max-content}
+.abre{display:flex;flex-direction:column}.abre h1{margin-top:clamp(28px,4vw,56px)}@media(min-width:761px){.abre h1{order:3}}
+.abre p{max-width:29ch;font-size:clamp(19px,1.8vw,26px);line-height:1.32}
+.abre p+p{margin-top:12px;max-width:100%;width:max-content;font-size:17px;color:var(--fraco)}
+@media(max-width:760px){header{min-height:0}.campo{width:100%;bottom:auto;height:min(112vw,470px)}.campo img{height:112%;bottom:-26%}nav{gap:0 20px}nav a:first-child{flex-basis:100%}.abre{padding-top:calc(min(112vw,470px) - 200px);padding-bottom:64px}.abre h1{margin:0 0 24px}.abre p{max-width:34ch}}
+</style>
+<header id="inicio">
+  <div class="campo" data-b="0" data-diz="O vermelho fica."><img src="img/diego-recorte.webp" width="960" height="1280" alt="Retrato em preto e branco de Diego Gonçalves"></div>
+  <nav aria-label="Principal"><a href="#inicio">Diego Gonçalves</a><a href="#faco">O que faço</a><a href="#conversa">Agentes</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a></nav>
+  <div class="abre">
+    <h1><span data-b="1">Diego</span><span data-b="4" data-diz="Cedilha conferida.">Gonçalves</span></h1>
+    <p data-b="2">Faço a interface que as pessoas usam e o agente de IA que conversa com elas.</p>
+    <p data-b="3">Desenvolvedor Full Stack na NTT DATA</p>
+  </div>
+</header>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap"
-      rel="stylesheet"
-    />
+<style>
+.faz{padding-bottom:clamp(40px,6vw,80px)}
+.faz li{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px 56px;align-items:end;padding:clamp(28px,4vw,56px) 0;border-top:3px solid var(--texto)}
+.faz h2{font-stretch:125%;font-size:clamp(42px,8vw,124px);line-height:.88}
+.faz p{font-size:clamp(18px,1.5vw,21px);max-width:46ch}
+.faz p+p{margin-top:12px;font-size:17px;font-weight:700}
+@media(max-width:760px){.faz li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faz" id="faco">
+  <ul>
+    <li><h2 data-b="0">Front-end</h2><div><p data-b="2">Onde me sinto em casa. Construo e evoluo aplicações web pensando em desempenho, qualidade e em quem está do outro lado da tela.</p><p data-b="3">Angular, React, TypeScript, JavaScript, HTML e CSS</p></div></li>
+    <li><h2 data-b="2">Agentes de IA</h2><div><p data-b="4">Crio agentes humanizados: entendem o contexto, respondem com clareza e falam como uma pessoa falaria.</p><p data-b="1">OpenAI API, LLMs, engenharia de prompt e Google CX Agent Studio</p></div></li>
+    <li><h2 data-b="1">Back-end</h2><div><p data-b="3">As APIs, os dados e a automação que tiram trabalho manual do caminho.</p><p data-b="0">Node.js, Python, APIs REST e SQL</p></div></li>
+  </ul>
+</section>
 
-    <link rel="stylesheet" href="./css/tema.css" />
-    <link rel="stylesheet" href="./css/workbench.css" />
-    <link rel="stylesheet" href="./css/editor.css" />
-    <link rel="stylesheet" href="./css/preview.css" />
-    <link rel="stylesheet" href="./css/terminal.css" />
-  </head>
+<style>
+.faixa{border-block:3px solid var(--texto);overflow:hidden;padding:22px 0}
+.faixa div{display:flex;width:max-content;font-size:clamp(24px,3vw,44px);font-weight:800;font-stretch:112%;letter-spacing:-.015em;animation:anda 38s linear infinite}
+.faixa span{padding-right:1.5em}.faixa span:nth-child(3n+2){color:#FF6A66}
+.parado .faixa div{animation-play-state:paused}
+@keyframes anda{to{transform:translateX(-50%)}}
+</style>
+<div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
-  <body>
-    <div class="workbench">
-      <!-- Barra de título -->
-      <header class="titlebar">
-        <button class="titlebar-menu" type="button" aria-label="Abrir explorador" aria-controls="sidebar" aria-expanded="false" data-acao="sidebar">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 8h12M2 12.5h12" /></svg>
-        </button>
-        <nav class="titlebar-itens" role="menubar" aria-label="Menu principal"></nav>
-        <button class="titlebar-busca" type="button" data-acao="quick-open">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></svg>
-          <span>diego-goncalves</span>
-          <kbd>Ctrl P</kbd>
-        </button>
-        <div class="titlebar-direita"></div>
-      </header>
+<style>
+.conversa{background:var(--vermelho);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,110px);align-items:center}
+.conversa h2+p{margin:22px 0 30px;font-size:20px;max-width:38ch}
+.op{border:0;padding:0;margin:0 0 22px}.op legend{padding:0 0 10px;font-weight:700}
+.op div{display:flex;flex-wrap:wrap;gap:10px}
+.op button{font:600 17px/1.2 Archivo,Arial,sans-serif;color:#fff;background:transparent;border:2px solid #fff;border-radius:4px;min-height:46px;padding:10px 18px;cursor:pointer}
+.op button:hover{background:#B90C13}.op button[aria-pressed=true]{background:#fff;color:#17070B}
+.tela{background:var(--fundo);padding:clamp(22px,3vw,44px);min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;font-size:clamp(20px,1.9vw,27px);line-height:1.35}
+.tela p{max-width:88%}
+.cliente{align-self:flex-end;background:var(--linha);padding:14px 20px}
+.resposta{background:#fff;color:#17070B;padding:18px 22px;min-height:4em}
+.tela small{font-size:15px;color:var(--fraco)}
+@media(max-width:860px){.conversa{grid-template-columns:minmax(0,1fr)}.tela{min-height:380px}}
+</style>
+<section class="conversa" id="conversa">
+  <div>
+    <h2 data-b="2">Falar como gente dá trabalho</h2>
+    <p data-b="4">Escolha uma mensagem, troque o tom e veja a diferença.</p>
+    <fieldset class="op" data-b="0"><legend>O cliente diz</legend><div id="msgs"></div></fieldset>
+    <fieldset class="op" data-b="1"><legend>Quem responde</legend><div id="tons"></div></fieldset>
+  </div>
+  <div class="tela" data-b="3" data-diz="Essa eu testaria com gente de verdade.">
+    <p class="cliente" id="cliente">Meu pedido não chegou.</p>
+    <p class="resposta" id="resposta" aria-live="polite">Poxa, era para ter chegado hoje. Já pedi a nova previsão para a transportadora e te aviso por aqui. Quer receber por mensagem também?</p>
+    <small>Exemplo com respostas escritas para esta página.</small>
+  </div>
+</section>
 
-      <!-- Barra de atividades -->
-      <nav class="activitybar" aria-label="Barra de atividades">
-        <button type="button" class="activity-item ativo" data-acao="sidebar" title="Explorador" aria-label="Explorador">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V7z" /><path d="M14 3v4h4" /><path d="M9 21h8a2 2 0 0 0 2-2" opacity=".55" /></svg>
-        </button>
-        <button type="button" class="activity-item" data-acao="quick-open" title="Pesquisar (Ctrl+P)" aria-label="Pesquisar arquivos">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5.5 5.5" /></svg>
-        </button>
-        <button type="button" class="activity-item" data-acao="terminal" title="Terminal (Ctrl+`)" aria-label="Abrir terminal">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2" /><path d="m7 10 3 2.5L7 15M12.5 15H17" /></svg>
-        </button>
-        <a class="activity-item" href="https://github.com/diegowillg" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5.5" r="2" /><circle cx="6" cy="18.5" r="2" /><circle cx="18" cy="8.5" r="2" /><path d="M6 7.5v9M18 10.5c0 4-6 3-11 6.5" /></svg>
-        </a>
-        <div class="activity-espaco"></div>
-        <a class="activity-item" href="https://www.linkedin.com/in/diegowilliam096/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5" /></svg>
-        </a>
-      </nav>
+<style>
+.rota h2{max-width:15ch}.rota h2+p{margin:22px 0 clamp(40px,5vw,72px);max-width:52ch;font-size:20px;color:var(--fraco)}
+.rota ol{display:grid;gap:30px}
+.barra{height:clamp(34px,4.4vw,62px);margin:0 0 12px var(--de);width:var(--ate);background:var(--cor,var(--linha))}
+.rota li>div:last-child{margin-left:min(var(--de),46%)}
+.rota h3{font-size:clamp(21px,2vw,30px);line-height:1.12}
+.rota li p{max-width:50ch}.rota .quando{color:var(--fraco);font-weight:600}
+.anos{display:grid;grid-template-columns:1fr 12fr 12fr 12fr;margin-bottom:22px;font-weight:700;font-size:clamp(17px,1.6vw,22px)}
+.anos span{border-left:2px solid var(--linha);padding:0 0 6px 10px}.anos span:first-child{border:0;padding:0}
+@media(max-width:760px){.rota li>div:last-child{margin-left:0}}
+</style>
+<section class="rota" id="trajetoria">
+  <h2 data-b="4">Saí da logística e trouxe o método</h2>
+  <p data-b="2">Fui gerente por quase dois anos. De lá vieram a visão de negócio, a liderança de equipe e o foco em resultado.</p>
+  <div class="anos" aria-hidden="true" data-b="3"><span></span><span>2024</span><span>2025</span><span>2026</span></div>
+  <ol>
+    <li style="--de:0%;--ate:62.2%"><div class="barra" data-b="1"></div><div><h3 data-b="0">Gerente de logística, Expresso União</h3><p class="quando" data-b="3">Dezembro de 2023 a outubro de 2025</p><p data-b="2">Operação da unidade, equipes, indicadores e atendimento a clientes.</p></div></li>
+    <li style="--de:16.2%;--ate:83.8%;--cor:#8E4A50"><div class="barra" data-b="0"></div><div><h3 data-b="4">Análise e Desenvolvimento de Sistemas, Uniube</h3><p class="quando" data-b="3">Junho de 2024 a dezembro de 2026</p></div></li>
+    <li style="--de:59.5%;--ate:5.4%;--cor:#FFF3F1"><div class="barra" data-b="2"></div><div><h3 data-b="1">Transição de carreira</h3><p class="quando" data-b="3">Outubro e novembro de 2025</p><p data-b="4">Dois meses só de estudo e prática.</p></div></li>
+    <li style="--de:64.9%;--ate:35.1%;--cor:#E3131B"><div class="barra" data-b="0" data-diz="Essa barra ainda está crescendo."></div><div><h3 data-b="2">Rising Software Engineer, NTT DATA</h3><p class="quando" data-b="3">Dezembro de 2025 até hoje, remoto</p><p data-b="1">Aplicações full stack, automação e inteligência artificial em equipes ágeis.</p></div></li>
+  </ol>
+</section>
 
-      <!-- Explorador -->
-      <aside class="sidebar" id="sidebar" aria-label="Explorador de arquivos">
-        <div class="sidebar-titulo">Explorador</div>
-        <details class="sidebar-secao" open>
-          <summary>Portfolio</summary>
-          <ul class="arvore">
-            <li><a href="#readme" class="arquivo" data-arquivo="readme"><span class="ic ic-md" aria-hidden="true">M↓</span>README.md</a></li>
-            <li><a href="#experiencia" class="arquivo" data-arquivo="experiencia"><span class="ic ic-ts" aria-hidden="true">TS</span>experiencia.ts</a></li>
-            <li><a href="#projetos" class="arquivo" data-arquivo="projetos"><span class="ic ic-json" aria-hidden="true">{}</span>projetos.json</a></li>
-            <li><a href="#stack" class="arquivo" data-arquivo="stack"><span class="ic ic-json" aria-hidden="true">{}</span>stack.json</a></li>
-            <li><a href="#formacao" class="arquivo" data-arquivo="formacao"><span class="ic ic-yml" aria-hidden="true">≡</span>formacao.yml</a></li>
-            <li><a href="#contato" class="arquivo" data-arquivo="contato"><span class="ic ic-sh" aria-hidden="true">$</span>contato.sh</a></li>
-          </ul>
-        </details>
-        <details class="sidebar-secao" open>
-          <summary>Links</summary>
-          <ul class="arvore">
-            <li><a href="https://github.com/diegowillg" target="_blank" rel="noopener noreferrer" class="arquivo"><span class="ic ic-link" aria-hidden="true">↗</span>github.com/diegowillg</a></li>
-            <li><a href="https://www.linkedin.com/in/diegowilliam096/" target="_blank" rel="noopener noreferrer" class="arquivo"><span class="ic ic-link" aria-hidden="true">↗</span>linkedin/diegowilliam096</a></li>
-            <li><a href="mailto:diegowilliam096@gmail.com" class="arquivo"><span class="ic ic-link" aria-hidden="true">@</span>diegowilliam096@gmail.com</a></li>
-          </ul>
-        </details>
-      </aside>
-      <div class="sidebar-fundo" data-acao="sidebar-fechar" hidden></div>
+<style>
+.cert{background:var(--fundo2)}
+.cert ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,110px);margin:clamp(36px,5vw,64px) 0 30px}
+.cert li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:18px 0;border-top:2px solid var(--linha);align-content:start}
+.cert h3{font-size:clamp(19px,1.6vw,24px);line-height:1.16;font-weight:750;font-stretch:108%;letter-spacing:-.01em}
+.cert span{color:var(--fraco)}.cert li span:last-child{grid-column:1/-1}
+.cert>p{max-width:62ch}
+@media(max-width:760px){.cert ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cert" id="certificacoes">
+  <h2 data-b="3" data-diz="Datas conferidas.">Certificações</h2>
+  <ul id="certs"></ul>
+  <p data-b="4">Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco. Falo espanhol e inglês em nível intermediário.</p>
+</section>
 
-      <!-- Editor -->
-      <main class="editor" id="conteudo">
-        <div class="tabs" role="tablist" aria-label="Arquivos abertos"></div>
-        <div class="breadcrumb" aria-hidden="true"></div>
+<style>
+footer{background:var(--vermelho);padding:clamp(72px,10vw,150px) var(--m) 120px}
+footer h2{font-size:clamp(58px,14vw,220px);font-stretch:125%;font-weight:900;line-height:.84;letter-spacing:-.05em}
+footer .mail{display:inline-block;margin:34px 0 30px;font-size:clamp(21px,3.2vw,44px);font-weight:800;font-stretch:108%;overflow-wrap:anywhere}
+footer ul{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}footer li>*{display:inline-block;padding:10px 0}
+</style>
+<footer id="contato">
+  <h2 data-b="0">Me chama.</h2>
+  <a class="mail" data-b="2" href="mailto:diegowilliam096@gmail.com">diegowilliam096@gmail.com</a>
+  <ul data-b="4"><li><a href="https://www.linkedin.com/in/diegowilliam096/">LinkedIn</a></li><li><a href="https://github.com/diegowillg">GitHub</a></li><li><span>Uberaba, MG</span></li></ul>
+</footer>
 
-        <div class="editor-corpo">
-          <!-- README.md (preview) -->
-          <section class="arquivo-conteudo" id="readme" data-nome="README.md" data-tipo="md" data-linguagem="Markdown" aria-label="README.md">
-            <article class="md">
-              <div class="md-perfil">
-                <img src="./img/perfil.jpg" alt="Foto de Diego Gonçalves" width="320" height="400" class="md-foto" />
-                <div>
-                  <h1>Diego Gonçalves</h1>
-                  <p class="md-sub">Desenvolvedor Full Stack na NTT DATA</p>
-                  <p class="md-badges">
-                    <span class="badge"><span>status</span><span class="badge-verde">disponível</span></span>
-                    <span class="badge"><span>local</span><span>Uberaba, MG</span></span>
-                    <span class="badge"><span>foco</span><span class="badge-azul">IA aplicada</span></span>
-                  </p>
-                </div>
-              </div>
+<style>
+#camada{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:clip}
+.ag{position:absolute;left:0;top:0;will-change:transform;transition:opacity .3s}
+.ag svg{display:block;width:20px;height:24px}
+.ag b{position:absolute;left:14px;top:20px;background:var(--c);color:#17070B;font:700 14px/1 Archivo,Arial,sans-serif;padding:7px 10px;white-space:nowrap;border-radius:0 9px 9px 9px}
+.ag i{position:absolute;left:14px;top:52px;width:max-content;max-width:190px;background:#fff;color:#17070B;font:500 15px/1.3 Archivo,Arial,sans-serif;padding:8px 11px;border-radius:0 9px 9px 9px;opacity:0;transition:opacity .2s}
+.ag.fala i{opacity:1}.ag.vira b,.ag.vira i{left:auto;right:0}
+.moldura{position:absolute;left:0;top:0;border:2px dashed var(--c);opacity:0}
+.controle{position:fixed;z-index:30;left:var(--m);bottom:16px;display:flex;align-items:stretch;background:#fff;color:#17070B;font-size:15px;font-weight:600;max-width:calc(100% - 2*var(--m))}
+.controle[hidden]{display:none}
+.controle span{padding:12px 16px;min-width:15.5em;align-self:center}
+.controle button{font:700 15px/1 Archivo,Arial,sans-serif;color:inherit;background:none;border:0;border-left:2px solid #17070B;min-height:46px;padding:0 15px;cursor:pointer}
+.controle button:hover{background:#FFD9D6}.controle :focus-visible{outline-color:var(--vermelho);outline-offset:-3px}
+@media(max-width:760px){.ag.livre{opacity:0}.controle{left:12px;right:12px;max-width:none}.controle span{flex:1;min-width:0;padding:8px 12px;line-height:1.2}.controle button{padding:0 12px}}
+</style>
+<div id="camada" aria-hidden="true"></div>
+<div class="controle" id="controle" role="group" aria-label="Animação dos agentes" hidden><span id="estado">Montando a página</span><button id="pausa" type="button">Pausar</button><button id="pronto" type="button">Ver pronto</button></div>
 
-              <p>
-                Sou desenvolvedor full stack na <strong>NTT DATA</strong>, onde construo
-                aplicações web e soluções de automação com inteligência artificial
-                para otimizar processos de negócio.
-              </p>
-              <p>
-                Antes da tecnologia, fui gerente de logística por quase dois anos. Essa
-                experiência me deu algo que levo para cada projeto: visão de negócio,
-                liderança de equipe e foco em resultado, não apenas em código.
-              </p>
+<script>
+{
+const $=i=>document.getElementById(i);
 
-              <h2>O que me motiva</h2>
-              <blockquote>
-                Transformar processos manuais em soluções inteligentes, unindo
-                desenvolvimento de software e IA para gerar impacto real nas empresas.
-              </blockquote>
+/* ---------- Conteúdo em listas ---------- */
+const CERTS=[
+["Deploy, monitor and evaluate production-ready CX Agents","Google","dez 2026"],
+["Build agents with CX Agent Studio","Google","nov 2026"],
+["CMS Developer Certification","Contentstack","out 2026"],
+["OpenAI Technical Practitioner","OpenAI","set 2026"],
+["OpenAI Consultative Solutions Practitioner","OpenAI","ago 2026"],
+["Build and Deploy Customer Experience Agents","Google","mai 2026"],
+["Customer Experience Agent Studio: Fundamentals","Google","mai 2026"],
+["GenAI Academy: Yellow Belt Level 1 e White Belt","NTT DATA","dez 2025"]];
+$("certs").innerHTML=CERTS.map(([n,e,d],i)=>`<li data-b="${i%5}"><h3>${n}</h3><span>${d}</span><span>${e}</span></li>`).join("");
 
-              <h2>Stack principal</h2>
-              <p class="md-chips">
-                <code>React</code> <code>Angular</code> <code>TypeScript</code> <code>Node.js</code>
-                <code>Python</code> <code>SQL</code> <code>OpenAI API</code> <code>LLMs</code>
-              </p>
+const TEC=["Angular","React","TypeScript","JavaScript","HTML","CSS","Node.js","Python","APIs REST","SQL","OpenAI API","LLMs","CX Agent Studio","Contentstack","Git","GitHub","Jira","Scrum","Kanban","Lean"];
+$("faixa").innerHTML=[...TEC,...TEC].map(t=>`<span>${t}</span>`).join("");
 
-              <h2>Explore</h2>
-              <ul class="md-lista">
-                <li><a href="#experiencia" data-abrir="experiencia">experiencia.ts</a>: onde trabalhei e o que fiz</li>
-                <li><a href="#projetos" data-abrir="projetos">projetos.json</a>: projetos com código aberto</li>
-                <li><a href="#stack" data-abrir="stack">stack.json</a>: tecnologias do dia a dia</li>
-                <li><a href="#formacao" data-abrir="formacao">formacao.yml</a>: graduação, certificações e idiomas</li>
-                <li><a href="#contato" data-abrir="contato">contato.sh</a>: como falar comigo</li>
-              </ul>
+const MSGS=[
+["Meu pedido não chegou.","Sua solicitação foi registrada. Aguarde até 5 dias úteis.","Poxa, era para ter chegado hoje. Já pedi a nova previsão para a transportadora e te aviso por aqui. Quer receber por mensagem também?"],
+["Quero cancelar.","Para cancelar, digite 4. Para voltar ao menu, digite 0.","Tudo bem, eu cancelo para você. Antes, me conta o que aconteceu? Se for algo que dá para resolver agora, eu já resolvo."],
+["Você é um robô?","Não entendi. Escolha uma das opções do menu.","Sou um assistente virtual, sim. Resolvo bastante coisa por aqui e, se você preferir falar com uma pessoa, eu chamo alguém da equipe."]];
+let msg=0,tom=1;
 
-              <h2 class="md-so-desktop">Atalhos</h2>
-              <table class="md-tabela md-so-desktop">
-                <tbody>
-                  <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Abrir arquivo pelo nome</td></tr>
-                  <tr><td><kbd>Ctrl</kbd> + <kbd>`</kbd></td><td>Abrir o terminal (tente digitar <code>help</code>)</td></tr>
-                  <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Mostrar ou ocultar o explorador</td></tr>
-                </tbody>
-              </table>
+/* ---------- Agentes ---------- */
+const calmo=matchMedia("(prefers-reduced-motion:reduce)");
+const EQUIPE=[["Front-end","#FFC93C"],["Back-end","#7CC9FF"],["Prompt","#8BE3A8"],["Dados","#FFA3C7"],["Revisão","#CDB4FF"],["Design","#FF9A5C"],["Testes","#5FE0D6"],["Deploy","#F4F1EA"]].slice(0,innerWidth<760?5:8);
+const camada=$("camada"),ligado=!calmo.matches;
+let ger=0,pausado=false,ativo=ligado,ultimo=0;
+const espera=ms=>anima(ms,()=>{});
+const quadros=new Set();
 
-              <p class="md-acoes">
-                <a href="#projetos" data-abrir="projetos" class="md-botao md-botao-primario">Ver projetos</a>
-                <a href="#contato" data-abrir="contato" class="md-botao">Entrar em contato</a>
-              </p>
-            </article>
-          </section>
+const ags=EQUIPE.map(([nome,cor],i)=>{
+  const e=document.createElement("div"),m=document.createElement("div");
+  e.className="ag livre";m.className="moldura";
+  e.style.setProperty("--c",cor);m.style.setProperty("--c",cor);
+  e.innerHTML=`<svg viewBox="0 0 20 24"><path d="M2 2 18 12 10.5 13.8 7 21Z" fill="${cor}" stroke="#17070B" stroke-width="2" stroke-linejoin="round"/></svg><b>${nome}</b><i></i>`;
+  if(ligado)camada.append(m,e);
+  return{nome,e,m,x:innerWidth*(.1+.1*i),y:scrollY+innerHeight*.5,tx:0,ty:0,fila:[],ocupado:false,vagar:0};
+});
+ags.forEach(a=>{a.tx=a.x;a.ty=a.y});
 
-          <!-- experiencia.ts -->
-          <section class="arquivo-conteudo" id="experiencia" data-nome="experiencia.ts" data-tipo="ts" data-linguagem="TypeScript" aria-label="experiencia.ts">
-<pre class="fonte" data-lang="ts">// Experiência profissional, da mais recente para a mais antiga
-
-type Cargo = {
-  cargo: string;
-  empresa: string;
-  periodo: string;
-  local: string;
-  atividades: string[];
-  stack: string[];
-};
-
-export const experiencia: Cargo[] = [
-  {
-    cargo: "Programador Júnior · Full Stack",
-    empresa: "NTT DATA Europe &amp; Latam",
-    periodo: "dez 2025 até hoje",
-    local: "Remoto",
-    atividades: [
-      "Desenvolvimento e evolução de aplicações full stack com foco em performance, escalabilidade e qualidade.",
-      "Implementação de soluções de automação e recursos baseados em inteligência artificial para otimização de processos.",
-      "Colaboração em equipes ágeis, participando de análise, desenvolvimento, testes e implantação de soluções digitais.",
-    ],
-    stack: ["React", "Angular", "TypeScript", "Node.js", "IA aplicada", "Scrum"],
-  },
-  {
-    cargo: "Gerente de Logística",
-    empresa: "Expresso União",
-    periodo: "dez 2023 a out 2025",
-    local: "Uberaba, MG",
-    atividades: [
-      "Gerenciamento das operações logísticas da unidade, garantindo eficiência no fluxo de cargas e cumprimento dos prazos.",
-      "Coordenação de equipes, monitoramento de indicadores operacionais e otimização de processos logísticos.",
-      "Controle de movimentação de cargas, atendimento a clientes e suporte à tomada de decisões operacionais.",
-    ],
-    stack: ["Liderança", "Gestão de equipes", "Indicadores", "Processos"],
-  },
-];
-</pre>
-          </section>
-
-          <!-- projetos.json -->
-          <section class="arquivo-conteudo" id="projetos" data-nome="projetos.json" data-tipo="json" data-linguagem="JSON" aria-label="projetos.json">
-<pre class="fonte" data-lang="json">[
-  {
-    "nome": "Site de Advocacia",
-    "tipo": "Site institucional",
-    "descricao": "Site para escritório de advocacia com painel administrativo, blog, áreas de atuação, avaliações do Google e SEO.",
-    "stack": ["Next.js", "TypeScript", "Tailwind CSS"],
-    "repositorio": "github.com/diegowillg/site-advocacia"
-  },
-  {
-    "nome": "Esteves Transportes",
-    "tipo": "Site institucional",
-    "descricao": "Site de transportadora com bases, frota, serviços, FAQ e formulário de cotação sem servidor.",
-    "stack": ["React", "Vite", "JavaScript"],
-    "repositorio": "github.com/diegowillg/esteves-transportes"
-  },
-  {
-    "nome": "DevSetup",
-    "tipo": "Ferramenta",
-    "descricao": "Instalador visual para montar o ambiente de desenvolvimento no Windows: escolha as ferramentas e instale tudo de uma vez via winget.",
-    "stack": ["PowerShell", "winget"],
-    "repositorio": "github.com/diegowillg/devsetup"
-  },
-  {
-    "maisProjetos": "github.com/diegowillg?tab=repositories"
-  }
-]
-</pre>
-          </section>
-
-          <!-- stack.json -->
-          <section class="arquivo-conteudo" id="stack" data-nome="stack.json" data-tipo="json" data-linguagem="JSON" aria-label="stack.json">
-<pre class="fonte" data-lang="json">{
-  "frontEnd": [
-    "React",
-    "Angular",
-    "Next.js",
-    "TypeScript",
-    "JavaScript",
-    "Tailwind CSS",
-    "HTML",
-    "CSS"
-  ],
-  "backEnd": ["Node.js", "APIs REST", "Python"],
-  "bancoDeDados": ["SQL", "PostgreSQL"],
-  "ia": ["OpenAI API", "LLMs", "Prompt Engineering", "Agentes de IA"],
-  "devops": ["Docker", "Git", "GitHub"],
-  "gestao": ["Scrum", "Kanban", "Lean", "Jira"]
+/* Anima de 0 a 1, respeita a pausa e termina se a montagem for encerrada */
+function anima(ms,passo,g=ger){
+  return new Promise(ok=>{let t=0;const q=dt=>{
+    if(g!==ger){quadros.delete(q);ok(false);return}
+    t+=dt;const p=Math.min(1,t/ms);passo(p);
+    if(p===1){quadros.delete(q);ok(true)}
+  };quadros.add(q)});
 }
-</pre>
-          </section>
+function mover(a,x,y,k=.17){a.tx=x;a.ty=y;a.k=k}
 
-          <!-- formacao.yml -->
-          <section class="arquivo-conteudo" id="formacao" data-nome="formacao.yml" data-tipo="yml" data-linguagem="YAML" aria-label="formacao.yml">
-<pre class="fonte" data-lang="yml"># Formação acadêmica, certificações e idiomas
+/* Procura um ponto livre na tela para o agente descansar sem cobrir texto */
+function vazio(){
+  for(let n=0;n<14;n++){
+    const x=innerWidth*(.02+Math.random()*.96)-0,y=innerHeight*(.12+Math.random()*.7);
+    if(x>innerWidth-130)continue;
+    const f=document.querySelector('.campo img').getBoundingClientRect();
+    if(y<f.top+f.height*.68&&y>f.top+f.height*.04&&x>f.left+f.width*.1&&x<f.right-f.width*.2)continue;
+    if([[0,0],[24,34],[70,34],[108,44],[60,20]].every(([a,b])=>{const e=document.elementFromPoint(x+a,y+b);return e&&/^(SECTION|HEADER|FOOTER|BODY|HTML|LI|OL|UL)$|^DIV$/.test(e.tagName)&&!e.closest(".controle,.tela,.op,.faixa,.barra,nav")&&!(e.tagName==="IMG")&&!e.matches("[data-b]:not(.campo)")}))return[x,y];
+  }
+}
+function pintar(agora){
+  const dt=Math.min(50,agora-ultimo);ultimo=agora;
+  if(ativo&&!pausado){
+    [...quadros].forEach(q=>q(dt));
+    ags.forEach((a,i)=>{
+      if(!a.ocupado&&(agora>a.vagar||a.ty<scrollY||a.ty>scrollY+innerHeight)){
+        a.vagar=agora+2200+Math.random()*2600;
+        const v=vazio();if(v)mover(a,v[0],v[1]+scrollY,.045);
+      }
+      const f=1-Math.pow(1-(a.k||.1),dt/16.7);
+      a.x+=(a.tx-a.x)*f;a.y+=(a.ty-a.y)*f;a.x=Math.min(a.x,document.documentElement.clientWidth-24);
+      a.e.style.transform=`translate(${a.x}px,${a.y}px)`;
+      a.e.classList.toggle("vira",a.x>innerWidth-(a.e.classList.contains('fala')?215:115));
+    });
+  }
+  requestAnimationFrame(pintar);
+}
 
-graduacao:
-  curso: Análise e Desenvolvimento de Sistemas
-  instituicao: Uniube, Universidade de Uberaba
-  periodo: jun 2024 a dez 2026
+/* Só texto puro é digitado; o resto é revelado como um recorte */
+const ehTexto=el=>!el.children.length&&el.textContent.trim();
+function fim(el){
+  if(el._t!=null){el.textContent=el._t;el._t=null}
+  el.style.clipPath="";el.classList.remove("fazendo");el.classList.add("pronto");
+}
+function digitar(el,p){
+  const n=Math.round(el._t.length*p),v=document.createElement("span"),o=document.createElement("span");
+  v.textContent=el._t.slice(0,n);o.textContent=el._t.slice(n);o.className="oculto";
+  el.replaceChildren(v,o);return v;
+}
+function caixa(el){const r=el.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height,b:r.bottom}}
 
-certificacoes:
-  - nome: OpenAI Technical Practitioner
-    emissor: OpenAI
-    ano: 2026
-  - nome: OpenAI Consultative Solutions Practitioner
-    emissor: OpenAI
-    ano: 2026
-  - nome: Build and Deploy Customer Experience Agents
-    emissor: Google
-    ano: 2026
-  - nome: "Customer Experience Agent Studio: Fundamentals"
-    emissor: Google
-    ano: 2026
-  - nome: "GenAI Academy: Yellow Belt Level 1"
-    emissor: NTT DATA
-    ano: 2025
-  - nome: "GenAI Academy: White Belt"
-    emissor: NTT DATA
-    ano: 2025
+async function construir(a,el){
+  const g=ger;
+  if(el.classList.contains("pronto"))return;
+  let c=caixa(el);
+  if(c.b<-40){fim(el);return}
+  a.ocupado=true;a.e.classList.remove("livre");
+  $("estado").textContent=`${a.nome} está montando`;
+  mover(a,c.x-4,c.y-4,.2);
+  await espera(300);if(g!==ger)return;
+  /* desenha a caixa puxando o canto */
+  c=caixa(el);a.m.style.opacity=1;
+  const lx=Math.min(c.w+10,document.documentElement.clientWidth-c.x+3);
+  await anima(280,p=>{const s=1-(1-p)**3;a.m.style.transform=`translate(${c.x-5}px,${c.y-5}px)`;a.m.style.width=lx*s+"px";a.m.style.height=(c.h+10)*s+"px";mover(a,c.x-5+lx*s,c.y-5+(c.h+10)*s,.6)});
+  if(g!==ger)return;
+  el.classList.add("fazendo");
+  if(ehTexto(el)){
+    el._t=el.textContent;
+    await anima(Math.max(260,Math.min(1000,el._t.length*15)),p=>{
+      if(el._t==null)return;
+      const v=digitar(el,p),r=v.getClientRects(),u=r[r.length-1];
+      if(u)mover(a,u.right+2+scrollX,u.bottom-6+scrollY,.5);
+    });
+  }else await anima(620,p=>{const s=1-(1-p)**2;el.style.clipPath=`inset(0 ${100-100*s}% 0 0)`;mover(a,c.x+c.w*s,c.y+Math.min(c.h*.6,innerHeight*.5),.5)});
+  if(g!==ger)return;
+  fim(el);a.m.style.opacity=0;
+  if(el.dataset.diz)await falar(a,el.dataset.diz);
+  a.ocupado=false;a.vagar=0;a.e.classList.add("livre");
+}
+async function falar(a,t){
+  const g=ger;a.e.querySelector("i").textContent=t;a.e.classList.add("fala");
+  await espera(1700);if(g===ger)a.e.classList.remove("fala");
+}
+async function trabalhar(a){
+  if(a.rodando)return;a.rodando=true;const g=ger;
+  while(a.fila.length&&g===ger)await construir(a,a.fila.shift());
+  if(g!==ger)return;
+  a.rodando=false;
+  if(ags.every(b=>!b.rodando))$("estado").textContent=pecas.every(p=>p.classList.contains("pronto"))?"Página montada":"Role para continuar";
+}
 
-cursos:
-  - React do Zero a Maestria (Udemy)
-  - "Angular 19: Curso Completo (Udemy)"
-  - EF SET English Certificate B1 (EF SET)
-  - JavaScript Essentials 1 (Cisco)
-  - Segurança Web (NTT DATA)
-  - KOSIN Agile Model (NTT DATA)
-  - Jira Kosin (NTT DATA)
-  - Scrum, Kanban e Lean Pills (NTT DATA)
-  - Code of Business Ethics (NTT DATA)
-  - Front End Web Master (Danki Code)
-  - Produtividade para Programadores (Danki Code)
-  - Lógica de Programação (Danki Code)
+const pecas=[...document.querySelectorAll("[data-b]")];
+const carga=a=>a.fila.length+(a.rodando?1:0);
+const olho=new IntersectionObserver(es=>{
+  for(const x of es){
+    if(!x.isIntersecting)continue;
+    olho.unobserve(x.target);
+    const pref=ags[+x.target.dataset.b],livre=ags.reduce((m,a)=>carga(a)<carga(m)?a:m,pref);
+    const a=carga(pref)>carga(livre)?livre:pref;
+    a.fila.push(x.target);trabalhar(a);
+  }
+},{rootMargin:"0px 0px -8% 0px"});
 
-idiomas:
-  portugues: nativo
-  ingles: B1 (EF SET)
-  espanhol: intermediário
-</pre>
-          </section>
+function encerrar(){
+  ger++;ativo=false;quadros.clear();olho.disconnect();
+  pecas.forEach(fim);camada.style.display="none";
+  ags.forEach(a=>{a.fila=[];a.rodando=a.ocupado=false;a.m.style.opacity=0;a.e.classList.remove("fala");a.e.classList.add("livre")});
+  $("estado").textContent="Página montada";$("pronto").textContent="Montar de novo";$("pausa").hidden=true;
+}
+function comecar(){
+  ger++;ativo=true;pausado=false;document.documentElement.classList.remove("parado");camada.style.display="";
+  pecas.forEach(p=>{p.classList.remove("pronto","fazendo");olho.observe(p)});
+  $("pronto").textContent="Ver pronto";$("pausa").hidden=false;$("pausa").textContent="Pausar";
+}
+$("pronto").addEventListener("click",()=>{if(ativo)encerrar();else{scrollTo({top:0,behavior:"instant"});comecar()}});
+$("pausa").addEventListener("click",()=>{pausado=!pausado;document.documentElement.classList.toggle("parado",pausado);$("pausa").textContent=pausado?"Continuar":"Pausar"});
+calmo.addEventListener("change",()=>{if(calmo.matches){encerrar();$("controle").hidden=true}});
 
-          <!-- contato.sh -->
-          <section class="arquivo-conteudo" id="contato" data-nome="contato.sh" data-tipo="sh" data-linguagem="Shell Script" aria-label="contato.sh">
-<pre class="fonte" data-lang="sh">#!/usr/bin/env bash
-# Aberto a conexões e oportunidades como Desenvolvedor Full Stack.
-# Rode este arquivo (botão ▶ Executar) ou digite "contato" no terminal.
+/* ---------- Conversa ---------- */
+function botoes(){
+  $("msgs").innerHTML=MSGS.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===msg}">${m[0]}</button>`).join("");
+  $("tons").innerHTML=["Um robô","Um agente humanizado"].map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===tom}">${t}</button>`).join("");
+}
+let vez=0;
+async function responder(){
+  const r=$("resposta"),t=MSGS[msg][1+tom],v=++vez;
+  $("cliente").textContent=MSGS[msg][0];r.textContent=t;
+  const a=ags[2];
+  if(!ativo||pausado||a.ocupado)return;
+  a.ocupado=true;a.e.classList.remove("livre");r._t=t;
+  await anima(Math.min(1300,t.length*13),p=>{
+    if(v!==vez)return;
+    const u=[...digitar(r,p).getClientRects()].pop();
+    if(u)mover(a,u.right+2,u.bottom-4+scrollY,.4);
+  });
+  if(v===vez)r.textContent=t;
+  r._t=null;a.ocupado=false;a.vagar=0;a.e.classList.add("livre");
+}
+botoes();
+$("conversa").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const chave=b.dataset.m!=null?"m":"t",val=b.dataset[chave];
+  if(chave==="m")msg=+val;else tom=+val;
+  botoes();$("conversa").querySelector(`[data-${chave}="${val}"]`).focus({preventScroll:true});responder();
+});
 
-EMAIL="diegowilliam096@gmail.com"
-LINKEDIN="linkedin.com/in/diegowilliam096"
-GITHUB="github.com/diegowillg"
-TELEFONE="+55 34 92000-2258"
-LOCAL="Uberaba, MG · Brasil"
-
-echo "Vamos conversar? Respondo rápido por e-mail ou LinkedIn."
-</pre>
-          </section>
-        </div>
-
-        <!-- Painel do terminal -->
-        <section class="painel" aria-label="Terminal" hidden>
-          <div class="painel-abas">
-            <span>Problemas</span>
-            <span>Saída</span>
-            <span class="ativo">Terminal</span>
-            <button type="button" class="painel-fechar" data-acao="terminal" aria-label="Fechar terminal">×</button>
-          </div>
-          <div class="painel-corpo" tabindex="-1">
-            <div class="terminal-saida" aria-live="polite"></div>
-            <div class="terminal-atalhos" aria-label="Comandos rápidos">
-              <button type="button" data-cmd="help">help</button>
-              <button type="button" data-cmd="whoami">whoami</button>
-              <button type="button" data-cmd="ls">ls</button>
-              <button type="button" data-cmd="contato">contato</button>
-              <button type="button" data-cmd="clear">clear</button>
-            </div>
-            <form class="terminal-linha" autocomplete="off">
-              <label for="terminal-entrada" class="terminal-prompt"><span class="t-verde">diego@portfolio</span>:<span class="t-azul">~</span>$</label>
-              <input id="terminal-entrada" class="terminal-entrada" type="text" spellcheck="false" autocapitalize="off" />
-            </form>
-          </div>
-        </section>
-      </main>
-
-      <!-- Barra de status -->
-      <footer class="statusbar">
-        <div class="status-grupo">
-          <span class="status-remoto" aria-hidden="true">
-            <svg viewBox="0 0 16 16"><path d="m6 4-3 4 3 4M10 4l3 4-3 4" /></svg>
-          </span>
-          <span class="status-item">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5" /><circle cx="4.5" cy="12.5" r="1.5" /><circle cx="11.5" cy="5.5" r="1.5" /><path d="M4.5 5v6M11.5 7c0 3-4 2-7 4.5" /></svg>
-            main
-          </span>
-          <span class="status-item status-oculto-mobile">⊗ 0 ⚠ 0</span>
-          <span class="status-item status-disponivel"><span class="ponto" aria-hidden="true"></span>Disponível<span class="status-extra"> para oportunidades</span></span>
-        </div>
-        <div class="status-grupo">
-          <span class="status-item status-oculto-mobile" data-status="cursor">Ln 1, Col 1</span>
-          <span class="status-item status-oculto-mobile">UTF-8</span>
-          <span class="status-item status-oculto-mobile" data-status="linguagem">Markdown</span>
-          <button type="button" class="status-item status-botao" data-acao="terminal">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 5 3 3-3 3M8 11h5" /></svg>
-            Terminal
-          </button>
-          <span class="status-item status-oculto-mobile">Uberaba <time class="relogio">--:--</time></span>
-        </div>
-      </footer>
-    </div>
-
-    <!-- Abrir arquivo rápido (Ctrl+P) -->
-    <div class="quick-open" role="dialog" aria-modal="true" aria-label="Abrir arquivo" hidden>
-      <div class="quick-open-caixa">
-        <input type="text" class="quick-open-entrada" placeholder="Pesquisar arquivos pelo nome" aria-label="Pesquisar arquivos" spellcheck="false" />
-        <ul class="quick-open-lista" role="listbox"></ul>
-      </div>
-    </div>
-
-    <script src="app.js"></script>
-  </body>
+/* ---------- Início ---------- */
+if(ligado){
+  document.documentElement.classList.add("js");$("controle").hidden=false;
+  requestAnimationFrame(t=>{ultimo=t;pintar(t)});
+  (document.fonts?.ready||Promise.resolve()).then(comecar);
+}
+}
+</script>
+</body>
 </html>

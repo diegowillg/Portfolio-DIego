@@ -1,42 +1,33 @@
 # Portfólio | Diego Gonçalves
 
-Portfólio pessoal com a interface de um editor de código, inspirado no tema Dark Modern do VS Code. Cada seção é um "arquivo": `README.md`, `experiencia.ts`, `projetos.json`, `stack.json`, `formacao.yml` e `contato.sh`.
+Portfólio pessoal montado ao vivo por uma equipe de agentes animados: cada um tem seu cursor, desenha as caixas e digita os textos conforme a página rola.
 
 ## Destaques
 
-- Explorador de arquivos, abas que abrem e fecham, breadcrumb e barra de status.
-- Syntax highlight próprio (TypeScript, JSON, YAML e Shell), com colchetes coloridos por profundidade e guias de indentação.
-- `Ctrl+P` abre a busca rápida de arquivos; `Ctrl+B` mostra ou oculta o explorador.
-- Terminal integrado (`` Ctrl+` ``) com comandos como `help`, `ls`, `open`, `contato` e `whoami`.
-- Cada arquivo tem sua própria URL (`#projetos`, `#contato`...), e o botão voltar do navegador funciona.
-- Todo o conteúdo está no HTML: sem JavaScript, as seções aparecem em sequência.
-- No celular, o explorador vira uma gaveta e o layout se adapta.
+- Agentes com nome, cor e fila de trabalho própria. O próximo elemento vai para quem está livre.
+- Controles para pausar, ver a página pronta ou montar de novo.
+- Conversa interativa que compara a resposta de um robô com a de um agente humanizado.
+- Trajetória em barras proporcionais ao tempo.
+- Todo o conteúdo principal está no HTML, e quem prefere menos movimento no sistema vê a página pronta, sem animação.
 
 ## Tecnologias
 
-- HTML5
-- CSS3, sem frameworks
-- JavaScript puro (`app.js`)
+HTML, CSS e JavaScript puro, sem dependências e sem build.
 
 ## Como rodar
-
-Não há build: basta abrir o `index.html` no navegador, ou servir a pasta com qualquer servidor estático:
 
 ```bash
 npx serve .
 ```
 
-## Estrutura
+## Onde editar
 
-```
-.
-├── index.html      # conteúdo de todos os "arquivos"
-├── app.js          # abas, highlight, busca rápida, terminal e relógio
-├── css/
-│   ├── tema.css       # cores, fontes e base
-│   ├── workbench.css  # barra de título, atividades, explorador e status
-│   ├── editor.css     # abas, linhas de código e cores de sintaxe
-│   ├── preview.css    # preview do README.md
-│   └── terminal.css   # painel do terminal
-└── img/            # foto e ícones
-```
+Tudo fica em `index.html`:
+
+- `CERTS`: certificações, da mais recente para a mais antiga.
+- `TEC`: tecnologias da faixa em movimento.
+- `MSGS`: mensagens e respostas da conversa.
+- `EQUIPE`: nomes e cores dos agentes.
+- `data-b` escolhe o agente preferido de um elemento, e `data-diz` é o comentário dele ao terminar.
+
+Fonte Archivo, licença OFL (`fonts/LICENSE-Archivo.txt`).
