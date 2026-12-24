@@ -5,7 +5,6 @@ Portfólio pessoal montado ao vivo por uma equipe de agentes animados: cada um t
 ## Destaques
 
 - Agentes com nome, cor e fila de trabalho própria. O próximo elemento vai para quem está livre.
-- Controles para pausar, ver a página pronta ou montar de novo.
 - Conversa interativa que compara a resposta de um robô com a de um agente humanizado.
 - Trajetória em barras proporcionais ao tempo.
 - Todo o conteúdo principal está no HTML, e quem prefere menos movimento no sistema vê a página pronta, sem animação.

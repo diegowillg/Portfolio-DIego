@@ -83,7 +83,6 @@ h1 span{display:block;width:max-content}
 .faixa{border-block:3px solid var(--texto);overflow:hidden;padding:22px 0}
 .faixa div{display:flex;width:max-content;font-size:clamp(24px,3vw,44px);font-weight:800;font-stretch:112%;letter-spacing:-.015em;animation:anda 38s linear infinite}
 .faixa span{padding-right:1.5em}.faixa span:nth-child(3n+2){color:#FF6A66}
-.parado .faixa div{animation-play-state:paused}
 @keyframes anda{to{transform:translateX(-50%)}}
 </style>
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
@@ -155,7 +154,7 @@ h1 span{display:block;width:max-content}
 </section>
 
 <style>
-footer{background:var(--vermelho);padding:clamp(72px,10vw,150px) var(--m) 120px}
+footer{background:var(--vermelho);padding:clamp(72px,10vw,150px) var(--m) clamp(56px,7vw,96px)}
 footer h2{font-size:clamp(58px,14vw,220px);font-stretch:125%;font-weight:900;line-height:.84;letter-spacing:-.05em}
 footer .mail{display:inline-block;margin:34px 0 30px;font-size:clamp(21px,3.2vw,44px);font-weight:800;font-stretch:108%;overflow-wrap:anywhere}
 footer ul{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}footer li>*{display:inline-block;padding:10px 0}
@@ -174,15 +173,9 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600}footer li>*{d
 .ag i{position:absolute;left:14px;top:52px;width:max-content;max-width:190px;background:#fff;color:#17070B;font:500 15px/1.3 Archivo,Arial,sans-serif;padding:8px 11px;border-radius:0 9px 9px 9px;opacity:0;transition:opacity .2s}
 .ag.fala i{opacity:1}.ag.vira b,.ag.vira i{left:auto;right:0}
 .moldura{position:absolute;left:0;top:0;border:2px dashed var(--c);opacity:0}
-.controle{position:fixed;z-index:30;left:var(--m);bottom:16px;display:flex;align-items:stretch;background:#fff;color:#17070B;font-size:15px;font-weight:600;max-width:calc(100% - 2*var(--m))}
-.controle[hidden]{display:none}
-.controle span{padding:12px 16px;min-width:15.5em;align-self:center}
-.controle button{font:700 15px/1 Archivo,Arial,sans-serif;color:inherit;background:none;border:0;border-left:2px solid #17070B;min-height:46px;padding:0 15px;cursor:pointer}
-.controle button:hover{background:#FFD9D6}.controle :focus-visible{outline-color:var(--vermelho);outline-offset:-3px}
-@media(max-width:760px){.ag.livre{opacity:0}.controle{left:12px;right:12px;max-width:none}.controle span{flex:1;min-width:0;padding:8px 12px;line-height:1.2}.controle button{padding:0 12px}}
+@media(max-width:760px){.ag.livre{opacity:0}}
 </style>
 <div id="camada" aria-hidden="true"></div>
-<div class="controle" id="controle" role="group" aria-label="Animação dos agentes" hidden><span id="estado">Montando a página</span><button id="pausa" type="button">Pausar</button><button id="pronto" type="button">Ver pronto</button></div>
 
 <script>
 {
@@ -213,7 +206,7 @@ let msg=0,tom=1;
 const calmo=matchMedia("(prefers-reduced-motion:reduce)");
 const EQUIPE=[["Front-end","#FFC93C"],["Back-end","#7CC9FF"],["Prompt","#8BE3A8"],["Dados","#FFA3C7"],["Revisão","#CDB4FF"],["Design","#FF9A5C"],["Testes","#5FE0D6"],["Deploy","#F4F1EA"]].slice(0,innerWidth<760?5:8);
 const camada=$("camada"),ligado=!calmo.matches;
-let ger=0,pausado=false,ativo=ligado,ultimo=0;
+let ger=0,ativo=ligado,ultimo=0;
 const espera=ms=>anima(ms,()=>{});
 const quadros=new Set();
 
@@ -227,7 +220,7 @@ const ags=EQUIPE.map(([nome,cor],i)=>{
 });
 ags.forEach(a=>{a.tx=a.x;a.ty=a.y});
 
-/* Anima de 0 a 1, respeita a pausa e termina se a montagem for encerrada */
+/* Anima de 0 a 1, e termina se a montagem for encerrada */
 function anima(ms,passo,g=ger){
   return new Promise(ok=>{let t=0;const q=dt=>{
     if(g!==ger){quadros.delete(q);ok(false);return}
@@ -244,12 +237,12 @@ function vazio(){
     if(x>innerWidth-130)continue;
     const f=document.querySelector('.campo img').getBoundingClientRect();
     if(y<f.top+f.height*.68&&y>f.top+f.height*.04&&x>f.left+f.width*.1&&x<f.right-f.width*.2)continue;
-    if([[0,0],[24,34],[70,34],[108,44],[60,20]].every(([a,b])=>{const e=document.elementFromPoint(x+a,y+b);return e&&/^(SECTION|HEADER|FOOTER|BODY|HTML|LI|OL|UL)$|^DIV$/.test(e.tagName)&&!e.closest(".controle,.tela,.op,.faixa,.barra,nav")&&!(e.tagName==="IMG")&&!e.matches("[data-b]:not(.campo)")}))return[x,y];
+    if([[0,0],[24,34],[70,34],[108,44],[60,20]].every(([a,b])=>{const e=document.elementFromPoint(x+a,y+b);return e&&/^(SECTION|HEADER|FOOTER|BODY|HTML|LI|OL|UL)$|^DIV$/.test(e.tagName)&&!e.closest(".tela,.op,.faixa,.barra,nav")&&!(e.tagName==="IMG")&&!e.matches("[data-b]:not(.campo)")}))return[x,y];
   }
 }
 function pintar(agora){
   const dt=Math.min(50,agora-ultimo);ultimo=agora;
-  if(ativo&&!pausado){
+  if(ativo){
     [...quadros].forEach(q=>q(dt));
     ags.forEach((a,i)=>{
       if(!a.ocupado&&(agora>a.vagar||a.ty<scrollY||a.ty>scrollY+innerHeight)){
@@ -284,7 +277,6 @@ async function construir(a,el){
   let c=caixa(el);
   if(c.b<-40){fim(el);return}
   a.ocupado=true;a.e.classList.remove("livre");
-  $("estado").textContent=`${a.nome} está montando`;
   mover(a,c.x-4,c.y-4,.2);
   await espera(300);if(g!==ger)return;
   /* desenha a caixa puxando o canto */
@@ -315,7 +307,6 @@ async function trabalhar(a){
   while(a.fila.length&&g===ger)await construir(a,a.fila.shift());
   if(g!==ger)return;
   a.rodando=false;
-  if(ags.every(b=>!b.rodando))$("estado").textContent=pecas.every(p=>p.classList.contains("pronto"))?"Página montada":"Role para continuar";
 }
 
 const pecas=[...document.querySelectorAll("[data-b]")];
@@ -334,16 +325,12 @@ function encerrar(){
   ger++;ativo=false;quadros.clear();olho.disconnect();
   pecas.forEach(fim);camada.style.display="none";
   ags.forEach(a=>{a.fila=[];a.rodando=a.ocupado=false;a.m.style.opacity=0;a.e.classList.remove("fala");a.e.classList.add("livre")});
-  $("estado").textContent="Página montada";$("pronto").textContent="Montar de novo";$("pausa").hidden=true;
 }
 function comecar(){
-  ger++;ativo=true;pausado=false;document.documentElement.classList.remove("parado");camada.style.display="";
+  ger++;ativo=true;camada.style.display="";
   pecas.forEach(p=>{p.classList.remove("pronto","fazendo");olho.observe(p)});
-  $("pronto").textContent="Ver pronto";$("pausa").hidden=false;$("pausa").textContent="Pausar";
 }
-$("pronto").addEventListener("click",()=>{if(ativo)encerrar();else{scrollTo({top:0,behavior:"instant"});comecar()}});
-$("pausa").addEventListener("click",()=>{pausado=!pausado;document.documentElement.classList.toggle("parado",pausado);$("pausa").textContent=pausado?"Continuar":"Pausar"});
-calmo.addEventListener("change",()=>{if(calmo.matches){encerrar();$("controle").hidden=true}});
+calmo.addEventListener("change",()=>{if(calmo.matches)encerrar()});
 
 /* ---------- Conversa ---------- */
 function botoes(){
@@ -355,7 +342,7 @@ async function responder(){
   const r=$("resposta"),t=MSGS[msg][1+tom],v=++vez;
   $("cliente").textContent=MSGS[msg][0];r.textContent=t;
   const a=ags[2];
-  if(!ativo||pausado||a.ocupado)return;
+  if(!ativo||a.ocupado)return;
   a.ocupado=true;a.e.classList.remove("livre");r._t=t;
   await anima(Math.min(1300,t.length*13),p=>{
     if(v!==vez)return;
@@ -375,7 +362,7 @@ $("conversa").addEventListener("click",e=>{
 
 /* ---------- Início ---------- */
 if(ligado){
-  document.documentElement.classList.add("js");$("controle").hidden=false;
+  document.documentElement.classList.add("js");
   requestAnimationFrame(t=>{ultimo=t;pintar(t)});
   (document.fonts?.ready||Promise.resolve()).then(comecar);
 }
