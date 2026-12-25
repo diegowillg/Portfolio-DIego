@@ -29,6 +29,7 @@ body{margin:0;position:relative;background:var(--fundo);color:var(--texto);font:
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{font-weight:850;font-stretch:118%;line-height:.96;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:clamp(34px,min(5vw,11svh),72px)}
+@media(max-width:359px){h2{font-size:30px}}
 a{color:inherit;text-underline-offset:6px;text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--texto);outline-offset:4px}
 section{padding:var(--ar) var(--m)}
@@ -53,6 +54,20 @@ h1 span{display:block;width:max-content}
 .abre p{max-width:min(27ch,calc(100% - var(--foto) - 24px));font-size:clamp(18px,min(1.8vw,3.4svh),25px);line-height:1.32}
 .abre p+p{max-width:calc(100% - var(--foto) - 24px);margin-top:10px;font-size:17px;color:var(--fraco)}
 .cv{display:none}
+.lingua{position:absolute;z-index:5;top:13px;right:calc(var(--m) + 14px)}
+.lingua button{font:700 16px/1 Archivo,Arial,sans-serif;cursor:pointer;color:#17070B;background:#fff;border:0}
+#abreLingua{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:4px}
+#abreLingua svg{width:20px;height:20px}
+.lingua button:hover{background:#FFD9D6}
+.lingua ul{position:absolute;right:0;top:50px;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 10px 30px #0008}
+.lingua li button{display:block;width:158px;min-height:48px;padding:0 16px;text-align:left}
+.lingua [aria-current]{background:#17070B!important;color:#fff!important}
+.lingua :focus-visible{outline-color:#17070B;outline-offset:-4px}
+.lingua [aria-current]:focus-visible{outline-color:#fff}
+header nav{padding-right:calc(var(--m) + 118px)!important}
+@media(min-width:700px) and (max-width:899px){header nav a:first-child{visibility:hidden;width:0}header nav{gap:18px!important}}
+html[lang=es] .contato h2{font-size:min(7.3vw,107px)}
+@media(max-width:699px){.lingua{top:58px;right:16px}header nav{padding-right:20px!important}html[lang=es] .contato h2{font-size:min(14.2vw,92px)}}
 @media(max-width:699px){
 header nav .cvm{display:none}.cv{display:inline-flex;align-items:center;min-height:50px;margin-top:22px;padding:10px 22px;border:2px solid var(--texto);border-radius:4px;font-weight:700;text-decoration:none}
 header{--foto:100vw;height:auto;display:block}
@@ -65,6 +80,10 @@ h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.
 <header id="inicio">
   <div class="campo" data-b="0" data-diz="O vermelho fica."><img src="img/diego-recorte.webp" width="960" height="1280" alt="Retrato em preto e branco de Diego Gonçalves"></div>
   <nav aria-label="Principal"><a href="#inicio">Diego Gonçalves</a><a href="#faco">O que faço</a><a href="#conversa">Agentes</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><a class="cvm" href="curriculo-diego-goncalves.pdf" download>Currículo</a></nav>
+  <div class="lingua" id="lingua">
+    <button type="button" id="abreLingua" aria-expanded="false" aria-controls="listaLingua" aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><b id="sigla">PT</b></button>
+    <ul id="listaLingua" hidden><li><button type="button" data-l="0" lang="pt-BR">Português</button></li><li><button type="button" data-l="1" lang="en">English</button></li><li><button type="button" data-l="2" lang="es">Español</button></li></ul>
+  </div>
   <div class="abre">
     <h1><span data-b="1">Diego</span><span data-b="4" data-diz="Cedilha conferida.">Gonçalves</span></h1>
     <p data-b="2">Faço a interface que as pessoas usam e o agente de IA que conversa com elas.</p>
@@ -225,6 +244,87 @@ $("certs").innerHTML=CERTS.map(([n,e,d,u],i)=>`<li data-b="${i%5}"><h3>${u?`<a h
 const TEC=["Angular","React","TypeScript","JavaScript","HTML","CSS","Node.js","Python","APIs REST","SQL","OpenAI API","LLMs","CX Agent Studio","Contentstack","Git","GitHub","Jira","Scrum","Kanban","Lean"];
 $("faixa").innerHTML=[...TEC,...TEC].map(t=>`<span>${t}</span>`).join("");
 
+/* ---------- Idiomas: [português, inglês, espanhol]. O português é o texto do HTML ---------- */
+const TEXTOS=[
+["Diego Gonçalves | Desenvolvedor Full Stack", "Diego Gonçalves | Full Stack Developer", "Diego Gonçalves | Desarrollador Full Stack"],
+["Diego Gonçalves, desenvolvedor full stack com foco em front-end e agentes de IA, na NTT DATA.", "Diego Gonçalves, full stack developer focused on front-end and AI agents, at NTT DATA.", "Diego Gonçalves, desarrollador full stack enfocado en front-end y agentes de IA, en NTT DATA."],
+["O vermelho fica.", "The red stays.", "El rojo se queda."],
+["Retrato em preto e branco de Diego Gonçalves", "Black and white portrait of Diego Gonçalves", "Retrato en blanco y negro de Diego Gonçalves"],
+["Principal", "Main", "Principal"],
+["Rodapé", "Footer", "Pie de página"],
+["Idioma", "Language", "Idioma"],
+["O que faço", "What I do", "Qué hago"],
+["Agentes", "Agents", "Agentes"],
+["Trajetória", "Career", "Trayectoria"],
+["Contato", "Contact", "Contacto"],
+["Currículo", "Résumé", "Currículum"],
+["Cedilha conferida.", "Cedilla checked.", "Cedilla revisada."],
+["Faço a interface que as pessoas usam e o agente de IA que conversa com elas.", "I build the interface people use and the AI agent that talks to them.", "Creo la interfaz que las personas usan y el agente de IA que conversa con ellas."],
+["Full Stack com foco em front-end e agentes de IA, na NTT DATA", "Full Stack focused on front-end and AI agents, at NTT DATA", "Full Stack enfocado en front-end y agentes de IA, en NTT DATA"],
+["Baixar currículo", "Résumé (Portuguese)", "Currículum (portugués)"],
+["Onde me sinto em casa. Construo e evoluo aplicações web pensando em desempenho, qualidade e em quem está do outro lado da tela.", "Where I feel at home. I build and improve web applications with performance, quality and the person on the other side of the screen in mind.", "Donde me siento en casa. Construyo y mejoro aplicaciones web pensando en el rendimiento, la calidad y quien está al otro lado de la pantalla."],
+["Angular, React, TypeScript, JavaScript, HTML e CSS", "Angular, React, TypeScript, JavaScript, HTML and CSS", "Angular, React, TypeScript, JavaScript, HTML y CSS"],
+["Agentes de IA", "AI agents", "Agentes de IA"],
+["Crio agentes humanizados: entendem o contexto, respondem com clareza e falam como uma pessoa falaria.", "I create agents with a human touch: they understand context, answer clearly and speak the way a person would.", "Creo agentes humanizados: entienden el contexto, responden con claridad y hablan como lo haría una persona."],
+["OpenAI API, LLMs, engenharia de prompt e Google CX Agent Studio", "OpenAI API, LLMs, prompt engineering and Google CX Agent Studio", "OpenAI API, LLMs, ingeniería de prompts y Google CX Agent Studio"],
+["As APIs, os dados e a automação que tiram trabalho manual do caminho.", "The APIs, data and automation that clear manual work out of the way.", "Las APIs, los datos y la automatización que eliminan el trabajo manual."],
+["Node.js, Python, APIs REST e SQL", "Node.js, Python, REST APIs and SQL", "Node.js, Python, APIs REST y SQL"],
+["APIs REST", "REST APIs", "APIs REST"],
+["Falar como gente dá trabalho", "Sounding human takes work", "Hablar como persona cuesta trabajo"],
+["Escolha uma mensagem, troque o tom e veja a diferença.", "Pick a message, switch the tone and see the difference.", "Elige un mensaje, cambia el tono y mira la diferencia."],
+["O cliente diz", "The customer says", "El cliente dice"],
+["Quem responde", "Who answers", "Quién responde"],
+["Um robô", "A robot", "Un robot"],
+["Um agente humanizado", "A humanized agent", "Un agente humanizado"],
+["Essa eu testaria com gente de verdade.", "I'd test this one with real people.", "Esta la probaría con gente de verdad."],
+["Meu pedido não chegou.", "My order hasn't arrived.", "Mi pedido no llegó."],
+["Sua solicitação foi registrada. Aguarde até 5 dias úteis.", "Your request has been logged. Please allow up to 5 business days.", "Su solicitud fue registrada. Espere hasta 5 días hábiles."],
+["Poxa, era para ter chegado hoje. Já pedi a nova previsão para a transportadora e te aviso por aqui. Quer receber por mensagem também?", "Oh no, it should have arrived today. I've asked the carrier for a new date and I'll let you know here. Would you like a text message too?", "Vaya, tenía que haber llegado hoy. Ya le pedí la nueva fecha al transportista y te aviso por aquí. ¿Quieres recibirla también por mensaje?"],
+["Quero cancelar.", "I want to cancel.", "Quiero cancelar."],
+["Para cancelar, digite 4. Para voltar ao menu, digite 0.", "To cancel, press 4. To return to the menu, press 0.", "Para cancelar, marque 4. Para volver al menú, marque 0."],
+["Tudo bem, eu cancelo para você. Antes, me conta o que aconteceu? Se for algo que dá para resolver agora, eu já resolvo.", "No problem, I'll cancel it for you. Before I do, can you tell me what happened? If it's something I can fix now, I will.", "Está bien, lo cancelo por ti. Antes, ¿me cuentas qué pasó? Si es algo que se puede resolver ahora, lo resuelvo."],
+["Você é um robô?", "Are you a robot?", "¿Eres un robot?"],
+["Não entendi. Escolha uma das opções do menu.", "I didn't understand. Please choose a menu option.", "No entendí. Elija una de las opciones del menú."],
+["Sou um assistente virtual, sim. Resolvo bastante coisa por aqui e, se você preferir falar com uma pessoa, eu chamo alguém da equipe.", "I'm a virtual assistant, yes. I can sort out a lot from here and, if you'd rather talk to a person, I'll get someone from the team.", "Sí, soy un asistente virtual. Resuelvo muchas cosas por aquí y, si prefieres hablar con una persona, llamo a alguien del equipo."],
+["Exemplo com respostas escritas para esta página.", "Example with replies written for this page.", "Ejemplo con respuestas escritas para esta página."],
+["Saí da logística e trouxe o método", "I left logistics and brought the method", "Dejé la logística y traje el método"],
+["Fui gerente por quase dois anos. De lá vieram a visão de negócio, a liderança de equipe e o foco em resultado.", "I was a manager for almost two years. That's where my business sense, team leadership and focus on results come from.", "Fui gerente durante casi dos años. De ahí vienen la visión de negocio, el liderazgo de equipo y el foco en resultados."],
+["Dezembro de 2025 até hoje, remoto", "December 2025 to present, remote", "Diciembre de 2025 hasta hoy, remoto"],
+["Interfaces web, agentes de IA em nuvem e integrações por API, em projetos nacionais e internacionais.", "Web interfaces, cloud AI agents and API integrations, on projects in Brazil and abroad.", "Interfaces web, agentes de IA en la nube e integraciones por API, en proyectos nacionales e internacionales."],
+["Essa barra ainda está crescendo.", "This bar is still growing.", "Esta barra sigue creciendo."],
+["Transição de carreira", "Career change", "Transición de carrera"],
+["Outubro e novembro de 2025", "October and November 2025", "Octubre y noviembre de 2025"],
+["Dois meses só de estudo e prática.", "Two months of nothing but study and practice.", "Dos meses solo de estudio y práctica."],
+["Análise e Desenvolvimento de Sistemas, Uniube", "Systems Analysis and Development, Uniube", "Análisis y Desarrollo de Sistemas, Uniube"],
+["Junho de 2024 a dezembro de 2026", "June 2024 to December 2026", "Junio de 2024 a diciembre de 2026"],
+["Gerente de logística, Expresso União", "Logistics manager, Expresso União", "Gerente de logística, Expresso União"],
+["Dezembro de 2023 a outubro de 2025", "December 2023 to October 2025", "Diciembre de 2023 a octubre de 2025"],
+["Operação da unidade, equipes, indicadores e atendimento a clientes.", "Branch operations, teams, performance indicators and customer service.", "Operación de la unidad, equipos, indicadores y atención a clientes."],
+["Datas conferidas.", "Dates checked.", "Fechas revisadas."],
+["Certificações", "Certifications", "Certificaciones"],
+["GenAI Academy: Yellow Belt Level 1 e White Belt", "GenAI Academy: Yellow Belt Level 1 and White Belt", "GenAI Academy: Yellow Belt Level 1 y White Belt"],
+["Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco. Falo espanhol e inglês em nível intermediário.", "I also studied Angular 19 and React on Udemy and JavaScript Essentials with Cisco. I speak native Portuguese, and intermediate Spanish and English.", "También estudié Angular 19 y React en Udemy y JavaScript Essentials en Cisco. Hablo portugués nativo, y español e inglés de nivel intermedio."],
+["Vamos", "Let's", "Vamos a"],
+["conversar", "talk", "conversar"],
+["Se o seu time precisa de uma interface bem feita, de um agente que fale como gente ou dos dois, me escreva.", "If your team needs a well-crafted interface, an agent that sounds human, or both, write to me.", "Si tu equipo necesita una interfaz bien hecha, un agente que hable como persona o ambas cosas, escríbeme."],
+["Escrever um e-mail", "Send an email", "Enviar un correo"],
+["Copiar endereço", "Copy address", "Copiar dirección"],
+["Endereço copiado", "Address copied", "Dirección copiada"],
+["Voltar ao topo", "Back to top", "Volver arriba"],
+["Dados", "Data", "Datos"],
+["Revisão", "Review", "Revisión"],
+["Design", "Design", "Diseño"],
+["Testes", "Testing", "Pruebas"],
+["dez 2026", "Dec 2026", "dic 2026"],
+["nov 2026", "Nov 2026", "nov 2026"],
+["out 2026", "Oct 2026", "oct 2026"],
+["set 2026", "Sep 2026", "sept 2026"],
+["ago 2026", "Aug 2026", "ago 2026"],
+["mai 2026", "May 2026", "may 2026"],
+["dez 2025", "Dec 2025", "dic 2025"]];
+const LINGUAS=["pt-BR","en","es"];let lingua=0;
+const tr=t=>{const l=TEXTOS.find(x=>x[0]===t);return l?l[lingua]:t};
+
 const MSGS=[
 ["Meu pedido não chegou.","Sua solicitação foi registrada. Aguarde até 5 dias úteis.","Poxa, era para ter chegado hoje. Já pedi a nova previsão para a transportadora e te aviso por aqui. Quer receber por mensagem também?"],
 ["Quero cancelar.","Para cancelar, digite 4. Para voltar ao menu, digite 0.","Tudo bem, eu cancelo para você. Antes, me conta o que aconteceu? Se for algo que dá para resolver agora, eu já resolvo."],
@@ -369,13 +469,13 @@ subir.addEventListener("click",()=>{
 
 /* ---------- Conversa ---------- */
 function botoes(){
-  $("msgs").innerHTML=MSGS.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===msg}">${m[0]}</button>`).join("");
-  $("tons").innerHTML=["Um robô","Um agente humanizado"].map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===tom}">${t}</button>`).join("");
+  $("msgs").innerHTML=MSGS.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===msg}">${tr(m[0])}</button>`).join("");
+  $("tons").innerHTML=["Um robô","Um agente humanizado"].map((t,i)=>`<button type="button" data-t="${i}" aria-pressed="${i===tom}">${tr(t)}</button>`).join("");
 }
 let vez=0;
 async function responder(){
-  const r=$("resposta"),t=MSGS[msg][1+tom],v=++vez;
-  $("cliente").textContent=MSGS[msg][0];r.textContent=t;
+  const r=$("resposta"),t=tr(MSGS[msg][1+tom]),v=++vez;
+  $("cliente").textContent=tr(MSGS[msg][0]);r.textContent=t;
   const a=ags[2];
   if(!ativo||a.ocupado)return;
   a.ocupado=true;{const q=caixa(r);a.x=q.x;a.y=q.y}a.e.classList.remove("livre");r._t=t;
@@ -389,9 +489,9 @@ async function responder(){
 }
 $("copiar").addEventListener("click",async e=>{
   const b=e.currentTarget;
-  try{await navigator.clipboard.writeText("diegowilliam096@gmail.com");b.textContent="Endereço copiado"}
+  try{await navigator.clipboard.writeText("diegowilliam096@gmail.com");b.textContent=tr("Endereço copiado")}
   catch{b.textContent="diegowilliam096@gmail.com"}
-  setTimeout(()=>{b.textContent="Copiar endereço"},4000);
+  setTimeout(()=>{b.textContent=tr("Copiar endereço")},4000);
 });
 botoes();
 $("conversa").addEventListener("click",e=>{
@@ -400,6 +500,40 @@ $("conversa").addEventListener("click",e=>{
   if(chave==="m")msg=+val;else tom=+val;
   botoes();$("conversa").querySelector(`[data-${chave}="${val}"]`).focus({preventScroll:true});responder();
 });
+
+/* ---------- Troca de idioma: os agentes reescrevem o que está na tela ---------- */
+function traduzir(para){
+  const de=lingua,mapa=new Map(TEXTOS.map(l=>[l[de],l[para]]));lingua=para;
+  const anda=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>n.parentElement.closest("script,style,.lingua ul")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT);
+  for(let n;n=anda.nextNode();){const t=n.data.trim(),v=mapa.get(t);if(v!=null)n.data=n.data.replace(t,()=>v)}
+  for(const at of["aria-label","alt","data-diz"])document.querySelectorAll(`[${at}]`).forEach(e=>{const v=mapa.get(e.getAttribute(at));if(v!=null)e.setAttribute(at,v)});
+  document.title=mapa.get(document.title)??document.title;
+  const m=document.querySelector("meta[name=description]");m.content=mapa.get(m.content)??m.content;
+  document.documentElement.lang=LINGUAS[para];$("sigla").textContent=["PT","EN","ES"][para];
+  document.querySelectorAll("[data-l]").forEach((b,i)=>{if(i===para)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+}
+function trocar(para){
+  if(para===lingua)return;
+  vez++;$("resposta")._t=null;encerrar();$("resposta").textContent=tr(MSGS[msg][1+tom]);
+  traduzir(para);
+  try{localStorage.setItem("lingua",LINGUAS[para])}catch{}
+  if(ligado&&!calmo.matches){ags.forEach(a=>a.e.classList.add("longe"));comecar()}
+}
+const abre=$("abreLingua"),lista=$("listaLingua"),ops=[...lista.querySelectorAll("button")];
+const menu=v=>{lista.hidden=!v;abre.setAttribute("aria-expanded",v)};
+abre.addEventListener("click",()=>{menu(lista.hidden);if(!lista.hidden)ops[lingua].focus()});
+lista.addEventListener("click",e=>{const b=e.target.closest("button");if(b){menu(false);abre.focus({preventScroll:true});trocar(+b.dataset.l)}});
+$("lingua").addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!lista.hidden){menu(false);abre.focus()}
+  const d={ArrowDown:1,ArrowUp:-1}[e.key];
+  if(d&&!lista.hidden){e.preventDefault();ops[(ops.indexOf(document.activeElement)+d+3)%3].focus()}
+});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#lingua"))menu(false)});
+/* Primeira visita: ?lang= no endereço, depois a última escolha, depois o idioma do aparelho */
+let quer=new URLSearchParams(location.search).get("lang");
+if(!quer)try{quer=localStorage.getItem("lingua")}catch{}
+quer=(quer||navigator.language||"pt").slice(0,2).toLowerCase();
+traduzir(Math.max(0,["pt","en","es"].indexOf(quer)));
 
 /* ---------- Início ---------- */
 if(ligado){

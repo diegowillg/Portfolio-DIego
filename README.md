@@ -26,6 +26,7 @@ Tudo fica em `index.html`:
 - `CERTS`: certificações, da mais recente para a mais antiga. O quarto campo, opcional, é o link da credencial.
 - `curriculo-diego-goncalves.pdf`: currículo dos botões. Para atualizar, substitua o arquivo com o mesmo nome.
 - `TEC`: tecnologias da faixa em movimento.
+- `TEXTOS`: traduções, uma linha por frase em português, inglês e espanhol. Ao mudar um texto no HTML, mude também a primeira coluna. Para abrir direto em um idioma, use `?lang=en` ou `?lang=es`.
 - `MSGS`: mensagens e respostas da conversa.
 - `EQUIPE`: nomes e cores dos agentes.
 - `data-b` escolhe o agente preferido de um elemento, e `data-diz` é o comentário dele ao terminar.
