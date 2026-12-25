@@ -171,12 +171,25 @@ h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.
 .cert h3{font-size:clamp(19px,1.6vw,24px);line-height:1.16;font-weight:750;font-stretch:108%;letter-spacing:-.01em}
 .cert span{color:var(--fraco)}.cert li span:last-child{grid-column:1/-1}
 .cert>p{max-width:62ch}
-@media(max-width:699px){.cert ul{grid-template-columns:minmax(0,1fr)}}
+.falo{margin-top:clamp(52px,9svh,96px)}
+.cert .falo ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
+.cert .falo li{display:block;border-top:3px solid var(--texto);padding:20px 0 0}
+.cert .falo h3{font-size:clamp(26px,3vw,42px);font-weight:850;font-stretch:118%;letter-spacing:-.025em;line-height:1}
+.falo li p{margin-top:10px;color:var(--fraco)}
+@media(max-width:699px){.cert ul,.cert .falo ul{grid-template-columns:minmax(0,1fr)}.cert .falo li{padding:18px 0 26px}.cert .falo li:last-child{padding-bottom:0}}
 </style>
 <section class="cert" id="certificacoes">
   <h2 data-b="3" data-diz="Datas conferidas.">Certificações</h2>
   <ul id="certs"></ul>
-  <p data-b="4">Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco. Falo espanhol e inglês em nível intermediário.</p>
+  <p data-b="4">Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco.</p>
+  <div class="falo" id="idiomas">
+    <h2 data-b="0">Idiomas</h2>
+    <ul>
+      <li data-b="1"><h3>Português</h3><p>Nativo</p></li>
+      <li data-b="2"><h3>Inglês</h3><p>Intermediário, B1 com certificado EF SET</p></li>
+      <li data-b="3"><h3>Espanhol</h3><p>Intermediário, B1</p></li>
+    </ul>
+  </div>
 </section>
 
 <style>
@@ -303,7 +316,14 @@ const TEXTOS=[
 ["Datas conferidas.", "Dates checked.", "Fechas revisadas."],
 ["Certificações", "Certifications", "Certificaciones"],
 ["GenAI Academy: Yellow Belt Level 1 e White Belt", "GenAI Academy: Yellow Belt Level 1 and White Belt", "GenAI Academy: Yellow Belt Level 1 y White Belt"],
-["Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco. Falo espanhol e inglês em nível intermediário.", "I also studied Angular 19 and React on Udemy and JavaScript Essentials with Cisco. I speak native Portuguese, and intermediate Spanish and English.", "También estudié Angular 19 y React en Udemy y JavaScript Essentials en Cisco. Hablo portugués nativo, y español e inglés de nivel intermedio."],
+["Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco.", "I also studied Angular 19 and React on Udemy and JavaScript Essentials with Cisco.", "También estudié Angular 19 y React en Udemy y JavaScript Essentials en Cisco."],
+["Idiomas", "Languages", "Idiomas"],
+["Português", "Portuguese", "Portugués"],
+["Inglês", "English", "Inglés"],
+["Espanhol", "Spanish", "Español"],
+["Nativo", "Native", "Nativo"],
+["Intermediário, B1 com certificado EF SET", "Intermediate, B1 with EF SET certificate", "Intermedio, B1 con certificado EF SET"],
+["Intermediário, B1", "Intermediate, B1", "Intermedio, B1"],
 ["Vamos", "Let's", "Vamos a"],
 ["conversar", "talk", "conversar"],
 ["Se o seu time precisa de uma interface bem feita, de um agente que fale como gente ou dos dois, me escreva.", "If your team needs a well-crafted interface, an agent that sounds human, or both, write to me.", "Si tu equipo necesita una interfaz bien hecha, un agente que hable como persona o ambas cosas, escríbeme."],
