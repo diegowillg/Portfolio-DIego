@@ -45,9 +45,8 @@ section{padding:var(--ar) var(--m)}
 header{--h:clamp(480px,min(100svh,96vw),860px);--foto:min(calc(var(--h)*.88),46vw,680px);position:relative;height:var(--h);display:flex;flex-direction:column;overflow:hidden}
 .campo{position:absolute;inset:0 var(--m) 0 auto;width:var(--foto);background:var(--vermelho);overflow:hidden}
 .campo img{position:absolute;left:0;bottom:calc(var(--foto)*-.213);width:100%;height:auto}
-header nav{position:relative;z-index:2;display:flex;gap:clamp(16px,2.2vw,30px);padding:14px calc(var(--m) + 20px) 14px var(--m);font-weight:600}
+header nav{position:relative;z-index:2;display:flex;justify-content:flex-end;gap:clamp(16px,2.2vw,30px);padding:14px calc(var(--m) + 20px) 14px var(--m);font-weight:600}
 header nav a{padding:10px 0;text-decoration:none}.mouse header nav a:hover{text-decoration:underline}
-header nav a:first-child{margin-right:auto;font-weight:800;font-stretch:112%}
 .abre{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--m) 36px}
 h1{order:3;margin-top:clamp(20px,4svh,44px);font-size:min(10vw,calc(var(--h)*.2),158px);line-height:.84;font-weight:900;font-stretch:125%;letter-spacing:-.045em}
 h1 span{display:block;width:max-content}
@@ -65,7 +64,7 @@ h1 span{display:block;width:max-content}
 .lingua :focus-visible{outline-color:#17070B;outline-offset:-4px}
 .lingua [aria-current]:focus-visible{outline-color:#fff}
 header nav{padding-right:calc(var(--m) + 118px)!important}
-@media(min-width:700px) and (max-width:899px){header nav a:first-child{visibility:hidden;width:0}header nav{gap:18px!important}}
+@media(min-width:700px) and (max-width:899px){header nav{gap:18px!important}}
 html[lang=es] .contato h2{font-size:min(7.3vw,107px)}
 @media(max-width:699px){.lingua{top:58px;right:16px}header nav{padding-right:20px!important}html[lang=es] .contato h2{font-size:min(14.2vw,92px)}}
 @media(max-width:699px){
@@ -73,13 +72,13 @@ header nav .cvm{display:none}.cv{display:inline-flex;align-items:center;min-heig
 header{--foto:100vw;height:auto;display:block}
 .campo{right:0;left:0;bottom:auto;width:auto;height:calc(var(--foto)*1.1 + 24px)}
 .campo img{width:var(--foto);left:50%;bottom:calc(var(--foto)*-.16);transform:translateX(-50%)}
-header nav{padding:8px 20px;justify-content:space-between;gap:10px;font-size:clamp(14px,4.3vw,17px);white-space:nowrap}header nav a:first-child{display:none}
+header nav{padding:8px 20px;justify-content:space-between;gap:10px;font-size:clamp(14px,4.3vw,17px);white-space:nowrap}
 .abre{display:block;padding:calc(var(--foto)*.86 - 14px) 20px 52px}
 h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.abre p{font-size:19px}}
 </style>
 <header id="inicio">
   <div class="campo" data-b="0" data-diz="O vermelho fica."><img src="img/diego-recorte.webp" width="960" height="1280" alt="Retrato em preto e branco de Diego Gonçalves"></div>
-  <nav aria-label="Principal"><a href="#inicio">Diego Gonçalves</a><a href="#faco">O que faço</a><a href="#conversa">Agentes</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><a class="cvm" href="curriculo-diego-goncalves.pdf" download>Currículo</a></nav>
+  <nav aria-label="Principal"><a href="#faco">O que faço</a><a href="#conversa">Agentes</a><a href="#trajetoria">Trajetória</a><a href="#contato">Contato</a><a class="cvm" href="curriculo-diego-goncalves.pdf" download>Currículo</a></nav>
   <div class="lingua" id="lingua">
     <button type="button" id="abreLingua" aria-expanded="false" aria-controls="listaLingua" aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18"/></svg><b id="sigla">PT</b></button>
     <ul id="listaLingua" hidden><li><button type="button" data-l="0" lang="pt-BR">Português</button></li><li><button type="button" data-l="1" lang="en">English</button></li><li><button type="button" data-l="2" lang="es">Español</button></li></ul>
