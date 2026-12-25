@@ -23,7 +23,8 @@ npx serve .
 
 Tudo fica em `index.html`:
 
-- `CERTS`: certificações, da mais recente para a mais antiga.
+- `CERTS`: certificações, da mais recente para a mais antiga. O quarto campo, opcional, é o link da credencial.
+- `curriculo-diego-goncalves.pdf`: currículo dos botões. Para atualizar, substitua o arquivo com o mesmo nome.
 - `TEC`: tecnologias da faixa em movimento.
 - `MSGS`: mensagens e respostas da conversa.
 - `EQUIPE`: nomes e cores dos agentes.
