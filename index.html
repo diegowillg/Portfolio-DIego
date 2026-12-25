@@ -110,7 +110,7 @@ h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.
 <style>
 .faixa{border-block:3px solid var(--texto);overflow:hidden;padding:22px 0}
 .faixa div{display:flex;width:max-content;font-size:clamp(24px,3vw,44px);font-weight:800;font-stretch:112%;letter-spacing:-.015em;animation:anda 38s linear infinite}
-.faixa span{padding-right:1.5em}.faixa span:nth-child(3n+2){color:#FF6A66}
+.faixa span{padding-right:1.5em}.faixa .cor{color:#FF6A66}
 @keyframes anda{to{transform:translateX(-50%)}}
 </style>
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
@@ -256,7 +256,7 @@ const CERTS=[
 $("certs").innerHTML=CERTS.map(([n,e,d,u],i)=>`<li data-b="${i%5}"><h3>${u?`<a href="${u}">${n}</a>`:n}</h3><span>${d}</span><span>${e}</span></li>`).join("");
 
 const TEC=["Angular","React","TypeScript","JavaScript","HTML","CSS","Node.js","Python","APIs REST","SQL","OpenAI API","LLMs","CX Agent Studio","Contentstack","Git","GitHub","Jira","Scrum","Kanban","Lean"];
-$("faixa").innerHTML=[...TEC,...TEC].map(t=>`<span>${t}</span>`).join("");
+$("faixa").innerHTML=[...TEC,...TEC].map((t,i)=>`<span${i%TEC.length%2?' class="cor"':""}>${t}</span>`).join("");
 
 /* ---------- Idiomas: [português, inglês, espanhol]. O português é o texto do HTML ---------- */
 const TEXTOS=[
