@@ -24,7 +24,7 @@ npx serve .
 Tudo fica em `index.html`:
 
 - `CERTS`: certificações, da mais recente para a mais antiga. O quarto campo, opcional, é o link da credencial.
-- `curriculo-diego-goncalves.pdf`: currículo dos botões. Para atualizar, substitua o arquivo com o mesmo nome.
+- `curriculo-diego-goncalves.pdf`, `resume-diego-goncalves.pdf` e `curriculum-diego-goncalves.pdf`: currículo em português, inglês e espanhol. O botão baixa o do idioma aberto. Para atualizar, substitua o arquivo com o mesmo nome.
 - `TEC`: tecnologias da faixa em movimento.
 - `TEXTOS`: traduções, uma linha por frase em português, inglês e espanhol. Ao mudar um texto no HTML, mude também a primeira coluna. Para abrir direto em um idioma, use `?lang=en` ou `?lang=es`.
 - `MSGS`: mensagens e respostas da conversa.

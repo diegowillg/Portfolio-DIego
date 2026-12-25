@@ -275,7 +275,7 @@ const TEXTOS=[
 ["Cedilha conferida.", "Cedilla checked.", "Cedilla revisada."],
 ["Faço a interface que as pessoas usam e o agente de IA que conversa com elas.", "I build the interface people use and the AI agent that talks to them.", "Creo la interfaz que las personas usan y el agente de IA que conversa con ellas."],
 ["Full Stack com foco em front-end e agentes de IA, na NTT DATA", "Full Stack focused on front-end and AI agents, at NTT DATA", "Full Stack enfocado en front-end y agentes de IA, en NTT DATA"],
-["Baixar currículo", "Résumé (Portuguese)", "Currículum (portugués)"],
+["Baixar currículo", "Download résumé", "Descargar currículum"],
 ["Onde me sinto em casa. Construo e evoluo aplicações web pensando em desempenho, qualidade e em quem está do outro lado da tela.", "Where I feel at home. I build and improve web applications with performance, quality and the person on the other side of the screen in mind.", "Donde me siento en casa. Construyo y mejoro aplicaciones web pensando en el rendimiento, la calidad y quien está al otro lado de la pantalla."],
 ["Angular, React, TypeScript, JavaScript, HTML e CSS", "Angular, React, TypeScript, JavaScript, HTML and CSS", "Angular, React, TypeScript, JavaScript, HTML y CSS"],
 ["Agentes de IA", "AI agents", "Agentes de IA"],
@@ -534,6 +534,7 @@ function traduzir(para){
   for(const at of["aria-label","alt","data-diz"])document.querySelectorAll(`[${at}]`).forEach(e=>{const v=mapa.get(e.getAttribute(at));if(v!=null)e.setAttribute(at,v)});
   document.title=mapa.get(document.title)??document.title;
   const m=document.querySelector("meta[name=description]");m.content=mapa.get(m.content)??m.content;
+  document.querySelectorAll("a[download]").forEach(a=>a.setAttribute("href",["curriculo","resume","curriculum"][para]+"-diego-goncalves.pdf"));
   document.documentElement.lang=LINGUAS[para];$("sigla").textContent=["PT","EN","ES"][para];
   document.querySelectorAll("[data-l]").forEach((b,i)=>{if(i===para)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
 }
