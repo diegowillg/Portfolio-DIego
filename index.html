@@ -169,6 +169,7 @@ h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.
 .cert li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;padding:16px 0;border-top:2px solid var(--linha);align-content:start}
 .cert h3{font-size:clamp(19px,1.6vw,24px);line-height:1.16;font-weight:750;font-stretch:108%;letter-spacing:-.01em}
 .cert span{color:var(--fraco)}.cert li span:last-child{grid-column:1/-1}
+.cert h3:has(a){line-height:1.36}
 .cert>p{max-width:62ch}
 .falo{margin-top:clamp(52px,9svh,96px)}
 .cert .falo ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
@@ -180,12 +181,12 @@ h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.
 <section class="cert" id="certificacoes">
   <h2 data-b="3" data-diz="Datas conferidas.">Certificações</h2>
   <ul id="certs"></ul>
-  <p data-b="4">Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco.</p>
+  <p data-b="4">Também estudei Angular 19 na Udemy.</p>
   <div class="falo" id="idiomas">
     <h2 data-b="0">Idiomas</h2>
     <ul>
       <li data-b="1"><h3>Português</h3><p>Nativo</p></li>
-      <li data-b="2"><h3>Inglês</h3><p>Intermediário, B1 com certificado EF SET</p></li>
+      <li data-b="2"><h3>Inglês</h3><p><a href="https://cert.efset.org/vLovxk" target="_blank" rel="noopener">Intermediário, B1 com certificado EF SET</a></p></li>
       <li data-b="3"><h3>Espanhol</h3><p>Intermediário, B1</p></li>
     </ul>
   </div>
@@ -246,13 +247,15 @@ const $=i=>document.getElementById(i);
 const CERTS=[
 ["Deploy, monitor and evaluate production-ready CX Agents","Google","dez 2026"],
 ["Build agents with CX Agent Studio","Google","nov 2026"],
-["CMS Developer Certification","Contentstack","out 2026"],
+["CMS Developer Certification","Contentstack","out 2026","https://www.contentstack.com/academy/certificate/ACAD-1AD96CB826"],
 ["OpenAI Technical Practitioner","OpenAI","set 2026"],
 ["OpenAI Consultative Solutions Practitioner","OpenAI","ago 2026"],
+["React do Zero a Maestria","Udemy","jun 2026","https://www.udemy.com/certificate/UC-b9feeb8f-f46e-4d80-aad1-b9464da0cd85/"],
 ["Build and Deploy Customer Experience Agents","Google","mai 2026"],
 ["Customer Experience Agent Studio: Fundamentals","Google","mai 2026"],
-["GenAI Academy: Yellow Belt Level 1 e White Belt","NTT DATA","dez 2025"]];
-$("certs").innerHTML=CERTS.map(([n,e,d,u],i)=>`<li data-b="${i%5}"><h3>${u?`<a href="${u}">${n}</a>`:n}</h3><span>${d}</span><span>${e}</span></li>`).join("");
+["GenAI Academy: Yellow Belt Level 1 e White Belt","NTT DATA","dez 2025"],
+["JavaScript Essentials 1","Cisco","ago 2025","https://www.credly.com/badges/7f1298cb-195c-45a6-a388-40ca43ebc16c"]];
+$("certs").innerHTML=CERTS.map(([n,e,d,u],i)=>`<li data-b="${i%5}"><h3>${u?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}</h3><span>${d}</span><span>${e}</span></li>`).join("");
 
 const TEC=["Angular","React","TypeScript","JavaScript","HTML","CSS","Node.js","Python","APIs REST","SQL","OpenAI API","LLMs","CX Agent Studio","Contentstack","Git","GitHub","Jira","Scrum","Kanban","Lean"];
 $("faixa").innerHTML=[...TEC,...TEC].map((t,i)=>`<span${i%TEC.length%2?' class="cor"':""}>${t}</span>`).join("");
@@ -316,7 +319,7 @@ const TEXTOS=[
 ["Datas conferidas.", "Dates checked.", "Fechas revisadas."],
 ["Certificações", "Certifications", "Certificaciones"],
 ["GenAI Academy: Yellow Belt Level 1 e White Belt", "GenAI Academy: Yellow Belt Level 1 and White Belt", "GenAI Academy: Yellow Belt Level 1 y White Belt"],
-["Também estudei Angular 19 e React na Udemy e JavaScript Essentials na Cisco.", "I also studied Angular 19 and React on Udemy and JavaScript Essentials with Cisco.", "También estudié Angular 19 y React en Udemy y JavaScript Essentials en Cisco."],
+["Também estudei Angular 19 na Udemy.", "I also studied Angular 19 on Udemy.", "También estudié Angular 19 en Udemy."],
 ["Idiomas", "Languages", "Idiomas"],
 ["Português", "Portuguese", "Portugués"],
 ["Inglês", "English", "Inglés"],
@@ -340,8 +343,10 @@ const TEXTOS=[
 ["out 2026", "Oct 2026", "oct 2026"],
 ["set 2026", "Sep 2026", "sept 2026"],
 ["ago 2026", "Aug 2026", "ago 2026"],
+["jun 2026", "Jun 2026", "jun 2026"],
 ["mai 2026", "May 2026", "may 2026"],
-["dez 2025", "Dec 2025", "dic 2025"]];
+["dez 2025", "Dec 2025", "dic 2025"],
+["ago 2025", "Aug 2025", "ago 2025"]];
 const LINGUAS=["pt-BR","en","es"];let lingua=0;
 const tr=t=>{const l=TEXTOS.find(x=>x[0]===t);return l?l[lingua]:t};
 
