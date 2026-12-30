@@ -170,6 +170,10 @@ h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.
 .cert h3{font-size:clamp(19px,1.6vw,24px);line-height:1.16;font-weight:750;font-stretch:108%;letter-spacing:-.01em}
 .cert span{color:var(--fraco)}.cert li span:last-child{grid-column:1/-1}
 .cert h3:has(a){line-height:1.36}
+#certs:not(.tudo) li:nth-child(n+7){display:none}
+.mais{font:700 17px/1.2 Archivo,Arial,sans-serif;min-height:52px;padding:12px 26px;border:2px solid var(--texto);border-radius:4px;color:var(--texto);background:transparent;cursor:pointer}
+.mouse .mais:hover{background:var(--texto);color:var(--fundo2)}
+@media(max-width:699px){#certs:not(.tudo) li:nth-child(6){display:none}.mais{width:100%}}
 .falo{margin-top:clamp(52px,9svh,96px)}
 .cert .falo ul{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
 .cert .falo li{display:block;border-top:3px solid var(--texto);padding:20px 0 0}
@@ -180,6 +184,7 @@ h1{margin:0 0 24px;font-size:min(13.4vw,72px)}.abre p,.abre p+p{max-width:34ch}.
 <section class="cert" id="certificacoes">
   <h2 data-b="3" data-diz="Datas conferidas.">Certificações</h2>
   <ul id="certs"></ul>
+  <button type="button" class="mais" id="maisCerts" data-b="4" aria-expanded="false" aria-controls="certs">Ver mais</button>
   <div class="falo" id="idiomas">
     <h2 data-b="0">Idiomas</h2>
     <ul>
@@ -256,7 +261,7 @@ const CERTS=[
 ["Angular 19 - Curso Completo do Iniciante ao Avançado","Udemy","mar 2026","https://www.udemy.com/certificate/UC-ab8595be-6790-4926-b80f-af4b207efcaf/"],
 ["GenAI Academy: Yellow Belt Level 1 e White Belt","NTT DATA","dez 2025"],
 ["JavaScript Essentials 1","Cisco","ago 2025","https://www.credly.com/badges/7f1298cb-195c-45a6-a388-40ca43ebc16c"]];
-$("certs").innerHTML=CERTS.map(([n,e,d,u],i)=>`<li data-b="${i%5}"><h3>${u?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}</h3><span>${d}</span><span>${e}</span></li>`).join("");
+$("certs").innerHTML=CERTS.map(([n,e,d,u],i)=>`<li${i<6?` data-b="${i%5}"`:""}><h3>${u?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}</h3><span>${d}</span><span>${e}</span></li>`).join("");
 
 const TEC=["Angular","React","TypeScript","JavaScript","HTML","CSS","Node.js","Python","APIs REST","SQL","OpenAI API","LLMs","CX Agent Studio","Contentstack","Git","GitHub","Jira","Scrum","Kanban","Lean"];
 $("faixa").innerHTML=[...TEC,...TEC].map((t,i)=>`<span${i%TEC.length%2?' class="cor"':""}>${t}</span>`).join("");
@@ -320,6 +325,8 @@ const TEXTOS=[
 ["Datas conferidas.", "Dates checked.", "Fechas revisadas."],
 ["Certificações", "Certifications", "Certificaciones"],
 ["GenAI Academy: Yellow Belt Level 1 e White Belt", "GenAI Academy: Yellow Belt Level 1 and White Belt", "GenAI Academy: Yellow Belt Level 1 y White Belt"],
+["Ver mais", "Show more", "Ver más"],
+["Ver menos", "Show less", "Ver menos"],
 ["Idiomas", "Languages", "Idiomas"],
 ["Português", "Portuguese", "Portugués"],
 ["Inglês", "English", "Inglés"],
@@ -474,6 +481,14 @@ function comecar(){
   pecas.forEach(p=>{p.classList.remove("pronto","fazendo");olho.observe(p)});
 }
 calmo.addEventListener("change",()=>{if(calmo.matches)encerrar()});
+
+/* Certificados: 5 no celular e 6 no computador (duas colunas); o botão mostra os demais */
+$("maisCerts").addEventListener("click",()=>{
+  const b=$("maisCerts"),abriu=$("certs").classList.toggle("tudo"),sexto=$("certs").children[5];
+  fim(b);b.textContent=tr(abriu?"Ver menos":"Ver mais");b.setAttribute("aria-expanded",abriu);
+  if(abriu&&sexto){olho.unobserve(sexto);fim(sexto)}
+  if(!abriu)b.scrollIntoView({block:"center"});
+});
 
 /* ---------- Efeito de passar o mouse só com mouse de verdade ----------
    Alguns celulares dizem ter hover, e o efeito ficava preso depois do toque. */
