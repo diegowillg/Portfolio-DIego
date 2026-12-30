@@ -245,14 +245,14 @@ const $=i=>document.getElementById(i);
 /* ---------- Conteúdo em listas ---------- */
 /* nome, emissor, data e, se houver, o link da credencial */
 const CERTS=[
-["Deploy, monitor and evaluate production-ready CX Agents","Google","dez 2026"],
-["Build agents with CX Agent Studio","Google","nov 2026"],
+["Deploy, monitor and evaluate production-ready CX Agents","Google","dez 2026","https://partner.skills.google/public_profiles/09a72026-4166-43e9-942b-473a990a04b0/badges/30086923"],
+["Build agents with CX Agent Studio","Google","nov 2026","https://partner.skills.google/public_profiles/09a72026-4166-43e9-942b-473a990a04b0/badges/30011180"],
 ["CMS Developer Certification","Contentstack","out 2026","https://www.contentstack.com/academy/certificate/ACAD-1AD96CB826"],
 ["OpenAI Technical Practitioner","OpenAI","set 2026"],
 ["OpenAI Consultative Solutions Practitioner","OpenAI","ago 2026"],
 ["React do Zero a Maestria","Udemy","jun 2026","https://www.udemy.com/certificate/UC-b9feeb8f-f46e-4d80-aad1-b9464da0cd85/"],
-["Build and Deploy Customer Experience Agents","Google","mai 2026"],
-["Customer Experience Agent Studio: Fundamentals","Google","mai 2026"],
+["Build and Deploy Customer Experience Agents","Google","mai 2026","https://partner.skills.google/public_profiles/09a72026-4166-43e9-942b-473a990a04b0/badges/24451263"],
+["Customer Experience Agent Studio: Fundamentals","Google","mai 2026","https://partner.skills.google/public_profiles/09a72026-4166-43e9-942b-473a990a04b0/badges/24147587"],
 ["GenAI Academy: Yellow Belt Level 1 e White Belt","NTT DATA","dez 2025"],
 ["JavaScript Essentials 1","Cisco","ago 2025","https://www.credly.com/badges/7f1298cb-195c-45a6-a388-40ca43ebc16c"]];
 $("certs").innerHTML=CERTS.map(([n,e,d,u],i)=>`<li data-b="${i%5}"><h3>${u?`<a href="${u}" target="_blank" rel="noopener">${n}</a>`:n}</h3><span>${d}</span><span>${e}</span></li>`).join("");
